@@ -202,19 +202,47 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
 .kpi-sub{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:4px}
 .kpi-sub b{color:#334155;font-weight:700}
 
-/* TABS */
+/* TABS — DISTINCT INTERACTIVE NAVIGATION MENU */
 .tabs-bar{
-  display:flex;gap:6px;flex-wrap:wrap;
-  background:#e2e8f0;padding:5px;border-radius:13px;
-  margin-bottom:15px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  background:linear-gradient(180deg,#e9eff6 0%,#dfe7f1 100%);
+  border:1px solid #cbd5e1;
+  padding:6px;border-radius:15px;
+  margin-bottom:16px;
+  box-shadow:inset 0 1px 2px rgba(15,41,66,.05);
 }
 .tab-btn{
-  flex:1 1 170px;border:none;background:transparent;color:#475569;
-  padding:9.5px 14px;border-radius:9.5px;font-family:inherit;font-size:12.5px;font-weight:700;
-  cursor:pointer;transition:.16s;display:flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid rgba(255,255,255,.72);
+  background:rgba(255,255,255,.62);
+  color:#334155;
+  padding:9px 13px;border-radius:11px;
+  font-family:inherit;font-size:12.5px;font-weight:700;
+  cursor:pointer;
+  transition:transform .15s ease, background .15s ease, box-shadow .15s ease, color .15s ease, border-color .15s ease;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  text-align:left;
 }
-.tab-btn:hover{color:var(--navy);background:rgba(255,255,255,.6)}
-.tab-btn.active{background:#fff;color:var(--navy);box-shadow:0 3px 10px rgba(15,23,42,.09)}
+.tab-btn .tab-lbl{display:flex;align-items:center;gap:7px;line-height:1.25}
+.tab-btn .tab-arrow{
+  font-size:11px;font-weight:800;opacity:.45;
+  transition:transform .16s ease, opacity .16s ease;
+}
+.tab-btn:hover{
+  color:var(--navy);
+  background:#ffffff;
+  border-color:#93c5fd;
+  transform:translateY(-1.5px);
+  box-shadow:0 4px 12px rgba(15,41,66,.08);
+}
+.tab-btn:hover .tab-arrow{opacity:.9;transform:translateX(2px)}
+.tab-btn.active{
+  background:linear-gradient(135deg,#0f2942 0%,#164268 65%,#0d7377 100%);
+  color:#ffffff;
+  border-color:#0f2942;
+  box-shadow:0 6px 16px rgba(15,41,66,.22);
+  transform:translateY(-1px);
+}
+.tab-btn.active .tab-arrow{opacity:1;transform:translateX(2px);color:#5eead4}
 .tab-pane{display:none}
 .tab-pane.active{display:block;animation:fadeIn .22s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
@@ -252,24 +280,45 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
 }
 .map-wrap{
   position:relative;
-  background:radial-gradient(circle at 50% 42%,#ffffff 0%,#edf3f9 78%,#e2ebf4 100%);
-  border:1px solid #d7e2ee;border-radius:13px;
+  background:
+    radial-gradient(circle at 50% 42%,#ffffff 0%,#eef5fb 76%,#e2ebf4 100%),
+    linear-gradient(to right, rgba(15,41,66,.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15,41,66,.03) 1px, transparent 1px);
+  background-size:100% 100%, 28px 28px, 28px 28px;
+  border:1.5px solid #cbd5e1;border-radius:14px;
   overflow:hidden;
   min-height:430px;
   display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 1px 4px rgba(15,41,66,.04);
+}
+.map-interact-badge{
+  position:absolute;top:10px;left:10px;z-index:5;
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(15,41,66,.88);color:#f8fafc;
+  border:1px solid rgba(255,255,255,.22);
+  padding:5px 10px;border-radius:999px;
+  font-size:11px;font-weight:700;letter-spacing:.2px;
+  box-shadow:0 4px 12px rgba(15,41,66,.16);
+  pointer-events:none;
+}
+.map-interact-badge i{
+  width:7px;height:7px;border-radius:50%;background:#2dd4bf;display:inline-block;
 }
 #bogor-svg{
   width:100%;height:auto;max-height:475px;display:block;user-select:none;
-  filter:drop-shadow(0 8px 16px rgba(15,41,66,.08));
+  filter:drop-shadow(0 8px 16px rgba(15,41,66,.09));
 }
 .kec-poly{
-  stroke:#ffffff;stroke-width:1.35;cursor:pointer;
+  stroke:#ffffff;stroke-width:1.45;cursor:pointer;
   transition:fill .22s ease, stroke .15s, stroke-width .15s, filter .15s, opacity .15s;
 }
-.kec-poly:hover{stroke:#0f172a;stroke-width:2.35;filter:brightness(.93)}
+.kec-poly:hover{
+  stroke:#0f172a;stroke-width:2.6;
+  filter:brightness(.91) drop-shadow(0 2px 6px rgba(15,23,42,.26));
+}
 .kec-poly.selected{
-  stroke:#0f172a;stroke-width:3.2;
-  filter:drop-shadow(0 3px 8px rgba(15,23,42,.38));
+  stroke:#0f172a;stroke-width:3.4;
+  filter:drop-shadow(0 4px 10px rgba(15,23,42,.42));
 }
 .kec-poly.dimmed{opacity:.4}
 .kec-label{
@@ -397,13 +446,20 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
 }
 .q-card{
   background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);
-  border:1px solid var(--border);
-  border-top:3.5px solid var(--qc,var(--navy));
-  border-radius:12px;
+  border:1.5px solid #cbd5e1;
+  border-top:4px solid var(--qc,var(--navy));
+  border-radius:13px;
   padding:13px 15px;
   display:flex;
   flex-direction:column;
   gap:9px;
+  box-shadow:0 2px 8px rgba(15,23,42,.04);
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.q-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(15,23,42,.08);
+  border-color:#94a3b8;
 }
 .q-head{
   display:flex;
@@ -424,22 +480,38 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
 .q-pop{font-size:11px;color:var(--muted);margin-top:3px;font-weight:600}
 .q-chips{display:flex;flex-wrap:wrap;gap:6px}
 .q-chip{
-  border:1px solid #cbd5e1;
-  background:#fff;
-  color:#1e293b;
-  padding:4.5px 9px;
-  border-radius:8px;
+  border:1.5px solid #94a3b8;
+  background:linear-gradient(180deg,#ffffff 0%,#f1f5f9 100%);
+  color:#0f172a;
+  padding:5px 10px;
+  border-radius:9px;
   font-family:inherit;
   font-size:11.5px;
-  font-weight:600;
+  font-weight:700;
   cursor:pointer;
-  transition:.15s;
+  box-shadow:0 1.5px 0 #cbd5e1;
+  transition:transform .12s ease, background .14s ease, border-color .14s ease, box-shadow .12s ease, color .14s ease;
   display:inline-flex;
   align-items:center;
   gap:5px;
 }
-.q-chip:hover{border-color:var(--navy);background:#eff6ff;color:var(--navy);transform:translateY(-1px)}
-.q-chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.q-chip:hover{
+  border-color:var(--navy);
+  background:#eff6ff;
+  color:var(--navy);
+  transform:translateY(-1.5px);
+  box-shadow:0 3px 0 #93c5fd;
+}
+.q-chip:active{
+  transform:translateY(0.5px);
+  box-shadow:0 1px 0 #93c5fd;
+}
+.q-chip.active{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:#fff;
+  box-shadow:0 2px 0 #091b2e;
+}
 .q-chip .qs{font-size:10.5px;font-weight:800;opacity:.78}
 .q-empty{font-size:11.5px;color:#94a3b8;font-style:italic}
 
@@ -523,10 +595,12 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
 /* RESPONSIVE */
 @media(max-width:1180px){
   .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tabs-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid-map,.grid-12{grid-template-columns:1fr}
 }
 @media(max-width:820px){
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabs-bar{grid-template-columns:1fr}
   .grid-2,.grid-3,.quad-grid,.dim-bars{grid-template-columns:1fr}
   .topbar,.filterbar,.container{padding-left:12px;padding-right:12px}
 }
@@ -540,7 +614,7 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
       <div class="brand-badge" id="brand-logo" onclick="handleSecretTap()" title="Portal Informasi Strategis Kabupaten Bogor"><img src="data:image/png;base64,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" alt="Logo Bapperida Kabupaten Bogor"></div>
       <div>
         <h1>Portal Informasi Strategis Kabupaten Bogor</h1>
-        <p>Pemetaan Demografi Kabupaten Bogor</p>
+        <p>Pemetaan Demografi, Pendidikan, Kesehatan, Ekonomi &amp; Hunian Desil 1–5 — 40 Kecamatan</p>
       </div>
     </div>
     <div class="top-actions">
@@ -608,11 +682,11 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
   <section class="kpi-grid" id="kpi-strip"></section>
 
   <!-- NAVIGATION TABS -->
-  <nav class="tabs-bar">
-    <button class="tab-btn active" onclick="switchTab('tab-overview', this)">&#x1F5FA; Peta Interaktif &amp; Ikhtisar</button>
-    <button class="tab-btn" onclick="switchTab('tab-demo', this)">&#x1F465; Demografi &amp; Pendidikan</button>
-    <button class="tab-btn" onclick="switchTab('tab-sektor', this)">&#x1F3E5; Kesehatan, Ekonomi &amp; Hunian</button>
-    <button class="tab-btn" onclick="switchTab('tab-ai', this)">&#x1F3AF; Kuadran Prioritas Wilayah</button>
+  <nav class="tabs-bar" aria-label="Menu Navigasi Dashboard">
+    <button class="tab-btn active" onclick="switchTab('tab-overview', this)"><span class="tab-lbl">&#x1F5FA; Peta Interaktif &amp; Ikhtisar</span><span class="tab-arrow">&#x25B8;</span></button>
+    <button class="tab-btn" onclick="switchTab('tab-demo', this)"><span class="tab-lbl">&#x1F465; Demografi &amp; Pendidikan</span><span class="tab-arrow">&#x25B8;</span></button>
+    <button class="tab-btn" onclick="switchTab('tab-sektor', this)"><span class="tab-lbl">&#x1F3E5; Kesehatan, Ekonomi &amp; Hunian</span><span class="tab-arrow">&#x25B8;</span></button>
+    <button class="tab-btn" onclick="switchTab('tab-ai', this)"><span class="tab-lbl">&#x1F3AF; Kuadran Prioritas Wilayah</span><span class="tab-arrow">&#x25B8;</span></button>
   </nav>
 
   <!-- TAB 1: MAP & OVERVIEW -->
@@ -641,6 +715,7 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
           </div>
         </div>
         <div class="map-wrap" id="map-wrap">
+          <div class="map-interact-badge"><i></i>Klik Wilayah Peta untuk Filter</div>
           <div class="map-zoom-box">
             <button class="zoom-btn" onclick="zoomMap(1.22)" title="Perbesar">+</button>
             <button class="zoom-btn" onclick="zoomMap(0.82)" title="Perkecil">&minus;</button>
@@ -868,7 +943,7 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
 
   <footer class="footer-note">
     <div><b>Portal Informasi Strategis Kabupaten Bogor</b> &bull; Sumber Data: <b id="footer-source">DTSEN v.3</b></div>
-    <div>© 2026 Bapperida Kabupaten Bogor</div>
+    <div>Peta tematik interaktif 40 kecamatan Kabupaten Bogor &amp; Enklave Kota Bogor</div>
   </footer>
 </main>
 
@@ -2666,3 +2741,10 @@ window.addEventListener('DOMContentLoaded', initApp);
 </script>
 </body>
 </html>
+Menu Tab (tabs-bar): Disusun sebagai grid 4 tombol berbingkai dengan efek lift saat diarahkan kursor, ikon panah (▸), serta gradasi gelap-teal menyala pada tab yang sedang aktif sehingga langsung terlihat bahwa menu tersebut bisa diklik.
+
+Peta Interaktif (map-wrap & kec-poly): Ditambahkan lencana penunjuk "Klik Wilayah Peta untuk Filter" di pojok kiri atas, garis kisi halus berlatar radial, serta penebalan stroke dan bayangan saat kursor diarahkan atau wilayah dipilih.
+
+Bagian Kuadran (q-card & q-chip): Tiap kartu kuadran diberi batas tegas dengan top accent berwarna dan efek hover, sedangkan nama kecamatan/desa pada tombol chip diberi gaya tombol timbul (3D press/lift) agar jelas dapat diklik untuk menyaring wilayah.
+
+Silakan unggah dan timpa file index.html di repositori GitHub Anda untuk melihat perubahannya secara langsung.
