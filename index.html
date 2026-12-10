@@ -1892,11 +1892,11 @@ function renderKPIs({ scopeAgg, countyAll }) {
       subL:`Lansia: <b>${FNUM(s[C.LANSIA])}</b>`, subR:`Disab: <b>${FNUM(s[C.DISAB])}</b>`
     },
     {
-      title:'Anak Tdk Sekolah', val:FNUM(s[C.ATS]),
+      title:'Anak Tidak Sekolah', val:FNUM(s[C.ATS]),
       accent:'#d97706', grad:'linear-gradient(90deg,#b45309,#f59e0b)', icoBg:'#fffbeb', ico:KPI_ICONS.book,
       tag:`${FPCT(atsPct)} usia 7–18`,
       meter: Math.min(100, atsPct * 8),
-      subL:`Siswa dasar: <b>${FNUM(s[C.SISWA_DSR])}</b>`, subR:`Blm sklh: <b>${FNUM(s[C.BLM_SKLH])}</b>`
+      subL:`Siswa dasar: <b>${FNUM(s[C.SISWA_DSR])}</b>`, subR:`Belum Sekolah: <b>${FNUM(s[C.BLM_SKLH])}</b>`
     },
     {
       title:'Individu Non-PBI', val:FNUM(s[C.IND_NONPBI]),
