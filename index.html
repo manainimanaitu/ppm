@@ -273,6 +273,236 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
   background:#f1f5f9;color:#334155;border:1px solid var(--border);white-space:nowrap;
 }
 
+
+/* MAP METRIC PILL BUTTONS */
+.map-metric-pills{
+  display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;margin-bottom:10px;
+}
+.mm-btn{
+  border:1px solid #cbd5e1;
+  background:#f8fafc;
+  color:#334155;
+  padding:5px 10px;
+  border-radius:8px;
+  font-family:inherit;
+  font-size:11.5px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all .15s ease;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.mm-btn:hover{
+  background:#eff6ff;
+  border-color:#93c5fd;
+  color:var(--navy);
+  transform:translateY(-1px);
+}
+.mm-btn.active{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:#ffffff;
+  box-shadow:0 3px 8px rgba(15,41,66,.2);
+}
+.mm-btn .mm-dot{
+  width:7px;height:7px;border-radius:50%;flex-shrink:0;
+}
+.bias-note{
+  margin-top:8px;padding:7px 10px;border-radius:9px;
+  background:#f8fafc;border:1px dashed #cbd5e1;
+  font-size:11px;color:#475569;line-height:1.4;
+}
+.mm-sub-bar{
+  display:none;align-items:center;flex-wrap:wrap;gap:6px;
+  background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;
+  padding:6px 10px;margin-bottom:10px;font-size:11.5px;color:#0f766e;
+}
+.mm-sub-bar.show{display:flex;animation:fadeIn .18s ease}
+.mm-sub-lbl{font-weight:800;margin-right:2px;display:inline-flex;align-items:center;gap:4px}
+.mm-sub-btn{
+  border:1px solid #5eead4;background:#ffffff;color:#0f766e;
+  padding:3.5px 10px;border-radius:7px;font-family:inherit;font-size:11.5px;font-weight:700;
+  cursor:pointer;transition:all .14s ease;
+}
+.mm-sub-btn:hover{background:#ccfbf1;border-color:#0d9488}
+.mm-sub-btn.active{
+  background:#0d9488;border-color:#0d9488;color:#ffffff;
+  box-shadow:0 2px 6px rgba(13,148,136,.24);
+}
+.mm-sub-note{font-size:10.5px;color:#115e59;margin-left:auto;font-weight:600}
+.ov-sec{display:none}
+.ov-sec.active{display:block;animation:fadeIn .2s ease}
+.desil-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
+.desil-tbl th,.desil-tbl td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:right}
+.desil-tbl th:first-child,.desil-tbl td:first-child{text-align:left}
+.desil-tbl th{background:#f8fafc;color:var(--navy);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.3px}
+.desil-tbl tr:hover td{background:#f8fafc}
+.desil-tbl tfoot td{background:#f1f5f9;font-weight:800;color:var(--navy);border-top:1.5px solid #cbd5e1;border-bottom:none}
+.d-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:#eff6ff;color:#1d4ed8}
+/* MODERN ALL-WILAYAH PRIORITY BOARD (REPLACES TOP 10 BAR GRAPH) */
+.rk-card{
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.rk-top-controls{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:6px;margin-bottom:8px;
+}
+.rk-back-btn{
+  display:none;align-items:center;gap:4px;
+  border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;
+  padding:4px 10px;border-radius:8px;font-family:inherit;font-size:11px;font-weight:700;
+  cursor:pointer;transition:.15s;
+}
+.rk-back-btn:hover{background:#dbeafe;border-color:#93c5fd}
+.rk-back-btn.show{display:inline-flex}
+
+.rk-dist-bar{
+  height:8px;border-radius:999px;overflow:hidden;display:flex;gap:1.5px;
+  background:#e2e8f0;margin-bottom:8px;
+}
+.rk-dist-seg{height:100%;transition:width .35s ease;cursor:pointer}
+.rk-dist-seg:hover{filter:brightness(1.08)}
+
+.rk-tier-pills{
+  display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;
+}
+.rk-tpill{
+  border:1px solid #cbd5e1;background:#ffffff;color:#334155;
+  padding:3.5px 8.5px;border-radius:999px;font-family:inherit;font-size:10.8px;font-weight:700;
+  cursor:pointer;transition:all .14s ease;display:inline-flex;align-items:center;gap:5px;
+}
+.rk-tpill:hover{border-color:#94a3b8;background:#f8fafc;transform:translateY(-1px)}
+.rk-tpill.active{
+  background:var(--tp-bg,var(--navy));border-color:var(--tp-bg,var(--navy));color:#ffffff;
+  box-shadow:0 2px 8px rgba(15,23,42,.16);
+}
+.rk-tpill .tp-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.rk-tpill.active .tp-dot{background:#ffffff !important}
+.rk-tpill .tp-cnt{
+  background:rgba(15,23,42,.07);padding:0 5px;border-radius:999px;font-size:10px;font-weight:800;
+}
+.rk-tpill.active .tp-cnt{background:rgba(255,255,255,.24);color:#ffffff}
+
+.rk-search-row{
+  display:flex;align-items:center;gap:8px;margin-bottom:8px;
+}
+.rk-search-wrap{
+  position:relative;flex:1;
+}
+.rk-search-ico{
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  font-size:12px;color:#94a3b8;pointer-events:none;
+}
+.rk-search-input{
+  width:100%;border:1px solid #cbd5e1;border-radius:9px;
+  padding:6px 10px 6px 29px;font-family:inherit;font-size:12px;font-weight:600;
+  color:var(--text);background:#f8fafc;outline:none;transition:.15s;
+}
+.rk-search-input:focus{
+  background:#ffffff;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+.rk-count-lbl{
+  font-size:10.8px;font-weight:700;color:var(--muted);white-space:nowrap;
+}
+
+.rk-list{
+  display:flex;flex-direction:column;gap:6.5px;
+  max-height:395px;overflow-y:auto;padding:2px 4px 4px 1px;
+  scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent;
+}
+.rk-list::-webkit-scrollbar{width:5.5px}
+.rk-list::-webkit-scrollbar-track{background:transparent}
+.rk-list::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:999px}
+.rk-list::-webkit-scrollbar-thumb:hover{background:#94a3b8}
+
+.rk-item{
+  display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;
+  padding:8.5px 11px;border-radius:11px;
+  border:1px solid #e2e8f0;border-left:4px solid var(--rc,#2563eb);
+  background:var(--rbg,#ffffff);
+  cursor:pointer;text-align:left;width:100%;font-family:inherit;
+  transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease, background .14s ease;
+}
+.rk-item:hover{
+  transform:translateX(2px);
+  box-shadow:0 4px 12px rgba(15,23,42,.08);
+  border-color:#94a3b8;border-left-color:var(--rc,#2563eb);
+}
+.rk-item.active{
+  border-color:var(--navy);border-left-color:var(--rc,#0d9488);
+  background:linear-gradient(135deg,#eff6ff 0%,#f0fdfa 100%);
+  box-shadow:0 0 0 2px rgba(15,41,66,.16), 0 6px 14px rgba(15,23,42,.09);
+}
+.rk-item.tier-crit{
+  --rc:#dc2626;--rbg:linear-gradient(135deg,#fff5f5 0%,#ffffff 72%);
+  border-color:#fecaca;border-left-color:#dc2626;
+}
+.rk-item.tier-warn{
+  --rc:#d97706;--rbg:linear-gradient(135deg,#fffbeb 0%,#ffffff 72%);
+  border-color:#fde68a;border-left-color:#d97706;
+}
+.rk-item.tier-mod{
+  --rc:#2563eb;--rbg:linear-gradient(135deg,#f8fbff 0%,#ffffff 72%);
+}
+.rk-item.tier-safe{
+  --rc:#0d9488;--rbg:#ffffff;
+}
+
+.rk-rank{
+  width:28px;height:28px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;
+  background:#f1f5f9;color:#475569;flex-shrink:0;
+}
+.rk-item.tier-crit .rk-rank{background:#fee2e2;color:#b91c1c}
+.rk-item.tier-warn .rk-rank{background:#fef3c7;color:#b45309}
+.rk-item.tier-mod .rk-rank{background:#dbeafe;color:#1d4ed8}
+.rk-item.tier-safe .rk-rank{background:#ccfbf1;color:#0f766e}
+.rk-rank.top-1{background:linear-gradient(135deg,#dc2626,#f97316) !important;color:#fff !important;box-shadow:0 2px 6px rgba(220,38,38,.32)}
+.rk-rank.top-2{background:linear-gradient(135deg,#ea580c,#f59e0b) !important;color:#fff !important;box-shadow:0 2px 6px rgba(234,88,12,.28)}
+.rk-rank.top-3{background:linear-gradient(135deg,#d97706,#eab308) !important;color:#fff !important;box-shadow:0 2px 6px rgba(217,119,6,.26)}
+
+.rk-mid{min-width:0;display:flex;flex-direction:column;gap:3px}
+.rk-name-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.rk-name{
+  font-size:12.5px;font-weight:800;color:#0f172a;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px;
+}
+.rk-type-tag{
+  font-size:9.5px;font-weight:800;padding:1px 5.5px;border-radius:5px;
+  text-transform:uppercase;letter-spacing:.2px;flex-shrink:0;
+}
+.rk-type-tag.kel{background:#ede9fe;color:#6d28d9}
+.rk-type-tag.desa{background:#f1f5f9;color:#475569}
+.rk-prio-pill{
+  font-size:9.5px;font-weight:800;padding:1.5px 6.5px;border-radius:999px;
+  white-space:nowrap;flex-shrink:0;
+}
+.rk-meta{
+  font-size:10.8px;color:var(--muted);font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.rk-meta b{color:#334155}
+.rk-bar-track{
+  height:4.5px;border-radius:999px;background:rgba(148,163,184,.22);overflow:hidden;margin-top:1px;
+}
+.rk-bar-fill{
+  height:100%;border-radius:999px;
+  background:var(--rgrad,linear-gradient(90deg,#38bdf8,#2563eb));
+  transition:width .35s cubic-bezier(.22,1,.36,1);
+}
+
+.rk-right{text-align:right;flex-shrink:0;padding-left:4px}
+.rk-val{font-size:14.5px;font-weight:800;color:#0f2942;letter-spacing:-.3px;line-height:1.15}
+.rk-item.tier-crit .rk-val{color:#b91c1c}
+.rk-item.tier-warn .rk-val{color:#b45309}
+.rk-unit{font-size:9.8px;font-weight:700;color:#64748b;margin-top:1px}
+.rk-empty{
+  padding:28px 14px;text-align:center;color:#94a3b8;font-size:12px;font-weight:600;
+  background:#f8fafc;border:1px dashed #cbd5e1;border-radius:11px;
+}
+
+
+
 /* MAP STYLING */
 .map-controls{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
@@ -692,24 +922,37 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
   <!-- TAB 1: MAP & OVERVIEW -->
   <div id="tab-overview" class="tab-pane active">
     <div class="grid-map">
+      <!-- KIRI ATAS: PETA SEBARAN + PILIHAN INDIKATOR BERBENTUK TOMBOL (BUTTON) -->
       <div class="card">
-        <div class="map-controls">
+        <div class="map-controls" style="margin-bottom:4px">
           <div>
             <div class="card-title"><span class="title-dot" style="--dot:#0d9488"></span>Peta Sebaran 40 Kecamatan Kabupaten Bogor</div>
-            <div class="card-sub">Klik wilayah kecamatan pada peta untuk menyaring seluruh grafik &amp; membuka rincian desa</div>
+            <div class="card-sub">Pilih indikator tombol di bawah, lalu klik wilayah pada peta untuk menyaring grafik &amp; rincian desa</div>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <select class="f-select" id="map-metric" onchange="renderMapOnly()" style="max-width:255px">
-              <option value="vuln">Indeks Kerentanan Wilayah (0–100)</option>
-              <option value="penduduk">Jumlah Penduduk (Jiwa)</option>
-              <option value="kk">Jumlah Keluarga (KK)</option>
-              <option value="pct_d1">% Penduduk Desil 1</option>
-              <option value="pct_rtlh">% Keluarga RTLH (2 Kriteria Fisik)</option>
-              <option value="ats">Anak Tidak Sekolah (ATS 7–18 Thn)</option>
-              <option value="pct_nonpbi">% Individu Belum Tercakup PBI</option>
-              <option value="gizi">Masalah Gizi (Stunting/Wasting)</option>
-            </select>
-          </div>
+          <input type="hidden" id="map-metric" value="vuln">
+        </div>
+        <div class="map-metric-pills" id="map-metric-pills" role="group" aria-label="Pilih Indikator Peta">
+          <button type="button" class="mm-btn active" data-val="vuln" onclick="setMapMetric('vuln')"><span class="mm-dot" style="background:#dc2626"></span>Indeks Kerentanan</button>
+          <button type="button" class="mm-btn" data-val="penduduk_kk" onclick="setMapMetric('penduduk_kk')"><span class="mm-dot" style="background:#2563eb"></span>Jumlah Penduduk &amp; Keluarga</button>
+          <button type="button" class="mm-btn" data-val="pct_d1" onclick="setMapMetric('pct_d1')"><span class="mm-dot" style="background:#f59e0b"></span>% Penduduk Desil 1</button>
+          <button type="button" class="mm-btn" data-val="pct_rtlh" onclick="setMapMetric('pct_rtlh')"><span class="mm-dot" style="background:#ea580c"></span>% Keluarga RTLH</button>
+          <button type="button" class="mm-btn" data-val="ats" onclick="setMapMetric('ats')"><span class="mm-dot" style="background:#9333ea"></span>Anak Tdk Sekolah (ATS)</button>
+          <button type="button" class="mm-btn" data-val="pct_nonpbi" onclick="setMapMetric('pct_nonpbi')"><span class="mm-dot" style="background:#16a34a"></span>% Belum PBI</button>
+          <button type="button" class="mm-btn" data-val="gizi" onclick="setMapMetric('gizi')"><span class="mm-dot" style="background:#e11d48"></span>Masalah Gizi</button>
+          <button type="button" class="mm-btn" data-val="prod_unemp" onclick="setMapMetric('prod_unemp')"><span class="mm-dot" style="background:#0284c7"></span>Prod. Tdk Bekerja (19–64)</button>
+        </div>
+        <div class="mm-sub-bar" id="pop-sub-bar" role="group" aria-label="Pilih Tampilan Peta Penduduk atau Keluarga">
+          <span class="mm-sub-lbl">&#x1F4CA; Fokus Peta &amp; Top 10:</span>
+          <button type="button" class="mm-sub-btn active" data-popmode="penduduk" onclick="setPopSubMode('penduduk')">Jumlah Penduduk (Jiwa)</button>
+          <button type="button" class="mm-sub-btn" data-popmode="kk" onclick="setPopSubMode('kk')">Jumlah Keluarga (KK)</button>
+          <span class="mm-sub-note">*Tooltip peta &amp; grafik Desil menampilkan keduanya sekaligus</span>
+        </div>
+        <div class="mm-sub-bar" id="prod-sub-bar" role="group" aria-label="Kelompok Usia Produktif Tidak Bekerja">
+          <span class="mm-sub-lbl">&#x1F464; Rentang Usia:</span>
+          <button type="button" class="mm-sub-btn active" data-age="19_64" onclick="setProdAgeGroup('19_64')">Semua (19–64 Thn)</button>
+          <button type="button" class="mm-sub-btn" data-age="19_35" onclick="setProdAgeGroup('19_35')">Usia 19–35 Thn</button>
+          <button type="button" class="mm-sub-btn" data-age="36_64" onclick="setProdAgeGroup('36_64')">Usia 36–64 Thn</button>
+          <span class="mm-sub-note">*Penduduk berstatus masih sekolah tidak dihitung</span>
         </div>
         <div class="map-wrap" id="map-wrap">
           <div class="map-interact-badge"><i></i>Klik Wilayah Peta untuk Filter</div>
@@ -730,56 +973,168 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
         </div>
       </div>
 
-      <!-- PROFILE & SMART INSIGHTS PANEL -->
-      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+      <!-- KANAN ATAS (SAMPING PETA): PAPAN PRIORITAS WILAYAH MODERN -->
+      <div class="card rk-card">
         <div>
-          <div class="ai-header">
-            <div>
-              <div class="card-title" id="ai-region-title">Profil Kabupaten Bogor</div>
-              <div class="card-sub" id="ai-region-sub">Ringkasan otomatis berbasis 6 indikator kerentanan</div>
+          <div class="card-head" style="margin-bottom:8px">
+            <div style="min-width:0">
+              <div class="card-title"><span class="title-dot" style="--dot:#dc2626"></span><span id="top10-title">Prioritas 40 Kecamatan</span></div>
+              <div class="card-sub" id="top10-sub">Seluruh 40 kecamatan diurutkan berdasarkan tingkat prioritas &bull; Klik kartu untuk rincian desa/kelurahan</div>
             </div>
-            <button class="btn-info-chip" onclick="openInfoModal()">&#x24D8; Cara Hitung Indeks</button>
-          </div>
-          <div class="score-box">
-            <div class="score-ring">
-              <svg width="68" height="68" viewBox="0 0 68 68">
-                <circle cx="34" cy="34" r="27" fill="none" stroke="#e2e8f0" stroke-width="7"/>
-                <circle id="score-arc" cx="34" cy="34" r="27" fill="none" stroke="#0d9488" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.65" stroke-dashoffset="169.65"/>
-              </svg>
-              <span class="score-num" id="score-num">0</span>
-            </div>
-            <div class="score-meta">
-              <h4>Indeks Kerentanan Wilayah</h4>
-              <p id="score-desc">Skor gabungan 0–100 dari 6 indikator utama kerentanan</p>
-              <span class="tier-pill t-mod" id="score-tier">Moderat</span>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span class="chart-pill" id="top10-mode-pill">40 Kecamatan</span>
+              <button type="button" class="rk-back-btn" id="rk-back-btn" onclick="clearKecFilter()">&#x2190; Semua Kec.</button>
             </div>
           </div>
-          <div class="dim-bars" id="ai-dim-bars"></div>
+
+          <!-- Distribusi Prioritas Visual -->
+          <div class="rk-dist-bar" id="rk-dist-bar" title="Proporsi tingkat prioritas wilayah"></div>
+          <div class="rk-tier-pills" id="rk-tier-pills"></div>
+
+          <!-- Pencarian Cepat -->
+          <div class="rk-search-row">
+            <div class="rk-search-wrap">
+              <span class="rk-search-ico">&#x1F50D;</span>
+              <input type="text" id="rk-search" class="rk-search-input" placeholder="Cari nama kecamatan..." oninput="onRankSearch()">
+            </div>
+            <span class="rk-count-lbl" id="rk-count-lbl">40 kecamatan</span>
+          </div>
+
+          <!-- Daftar Kartu Wilayah Modern (40 Kecamatan atau Semua Desa/Kel pada Kecamatan Terpilih) -->
+          <div class="rk-list" id="rk-list"></div>
+        </div>
+        <div class="bias-note" id="top10-bias-note">
+          &#x2139; <b>Panduan Prioritas:</b> Seluruh kecamatan diurutkan dari nilai tertinggi ke terendah dengan pembedaan warna tingkat prioritas. Klik kartu kecamatan untuk menyaring peta dan melihat rincian seluruh desa/kelurahannya.
+        </div>
+      </div>
+    </div>
+
+    <!-- BARIS BAWAH DINAMIS SESUAI TOMBOL INDIKATOR YANG DIPILIH -->
+    <!-- A. PANEL KHUSUS INDEKS KERENTANAN: SKOR KERENTANAN + PRIORITAS WILAYAH (Q1–Q4) -->
+    <div id="ov-panel-vuln" class="ov-sec active">
+      <div class="card" style="margin-bottom:14px">
+        <div class="ai-header">
+          <div>
+            <div class="card-title" id="ai-region-title">Profil Kabupaten Bogor</div>
+            <div class="card-sub" id="ai-region-sub">Ringkasan otomatis berbasis 6 indikator kerentanan</div>
+          </div>
+          <button class="btn-info-chip" onclick="openInfoModal()">&#x24D8; Cara Hitung Indeks</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:0;align-items:start">
+          <div>
+            <div class="score-box">
+              <div class="score-ring">
+                <svg width="68" height="68" viewBox="0 0 68 68">
+                  <circle cx="34" cy="34" r="27" fill="none" stroke="#e2e8f0" stroke-width="7"/>
+                  <circle id="score-arc" cx="34" cy="34" r="27" fill="none" stroke="#0d9488" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.65" stroke-dashoffset="169.65"/>
+                </svg>
+                <span class="score-num" id="score-num">0</span>
+              </div>
+              <div class="score-meta">
+                <h4>Indeks Kerentanan Wilayah</h4>
+                <p id="score-desc">Skor gabungan dari 6 indikator utama kerentanan</p>
+                <span class="tier-pill t-mod" id="score-tier">Moderat</span>
+              </div>
+            </div>
+            <div class="dim-bars" id="ai-dim-bars" style="margin-bottom:0"></div>
+          </div>
           <div class="insight-list" id="ai-insights"></div>
         </div>
       </div>
     </div>
 
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title"><span class="title-dot" style="--dot:#2563eb"></span>Komposisi Penduduk &amp; Keluarga per Desil (1–5)</div>
-            <div class="card-sub">Perbandingan jumlah penduduk (jiwa) dan keluarga (KK) dari Desil 1 hingga Desil 5</div>
+    <!-- B. PANEL KHUSUS JUMLAH PENDUDUK & KELUARGA: KOMPOSISI DESIL 1-5 (TANPA INDEKS KERENTANAN) -->
+    <div id="ov-panel-pop" class="ov-sec">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title"><span class="title-dot" style="--dot:#2563eb"></span>Komposisi Penduduk &amp; Keluarga per Desil (1–5)</div>
+              <div class="card-sub">Perbandingan jumlah penduduk (jiwa) dan keluarga (KK) dari Desil 1 hingga Desil 5</div>
+            </div>
+            <span class="chart-pill" id="desil-pill">Desil 1–5</span>
           </div>
-          <span class="chart-pill" id="desil-pill">Desil 1–5</span>
+          <div class="chart-box" style="height:315px"><canvas id="ch-desil"></canvas></div>
         </div>
-        <div class="chart-box"><canvas id="ch-desil"></canvas></div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div class="card-head">
+              <div>
+                <div class="card-title"><span class="title-dot" style="--dot:#0d9488"></span>Rincian Sebaran Penduduk &amp; Keluarga per Desil</div>
+                <div class="card-sub">Proporsi jiwa, keluarga (KK), dan rata-rata anggota keluarga pada setiap kelompok desil</div>
+              </div>
+            </div>
+            <table class="desil-tbl">
+              <thead>
+                <tr>
+                  <th>Kelompok</th>
+                  <th>Penduduk (Jiwa)</th>
+                  <th>% Jiwa</th>
+                  <th>Keluarga (KK)</th>
+                  <th>% KK</th>
+                  <th>Jiwa / KK</th>
+                </tr>
+              </thead>
+              <tbody id="desil-table-body"></tbody>
+              <tfoot id="desil-table-foot"></tfoot>
+            </table>
+          </div>
+          <div class="bias-note" style="margin-top:12px">
+            &#x2139; <b>Catatan Data:</b> Gunakan tombol sakelar <b>Jumlah Penduduk (Jiwa)</b> atau <b>Jumlah Keluarga (KK)</b> di atas peta untuk mengganti pewarnaan peta dan peringkat Top 10 wilayah.
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title"><span class="title-dot" style="--dot:#dc2626"></span><span id="top10-title">Top 10 Kecamatan</span></div>
-            <div class="card-sub" id="top10-sub">Mengikuti indikator aktif pada peta (otomatis menampilkan daftar desa saat kecamatan dipilih)</div>
+    </div>
+
+    <!-- C. PANEL KHUSUS ATS: GRAFIK PENDIDIKAN & ATS (DIAMBIL DARI TAB PENDIDIKAN) -->
+    <div id="ov-panel-ats" class="ov-sec">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title"><span class="title-dot" style="--dot:#dc2626"></span>Peta Kesenjangan Usia Sekolah (7–18 Thn) vs ATS</div>
+              <div class="card-sub">Perbandingan anak usia sekolah menurut jenjang terhadap total Anak Tidak Sekolah (ATS)</div>
+            </div>
+            <span class="chart-pill" id="ov-ats-pill">ATS 7–18 Thn</span>
           </div>
-          <span class="chart-pill">Filter</span>
+          <div class="chart-box" style="height:285px"><canvas id="ch-ats-ov"></canvas></div>
         </div>
-        <div class="chart-box"><canvas id="ch-top10"></canvas></div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title"><span class="title-dot" style="--dot:#0d9488"></span>Status Partisipasi Sekolah</div>
+              <div class="card-sub">Proporsi penduduk masih sekolah, tidak bersekolah lagi, dan belum pernah sekolah</div>
+            </div>
+            <button type="button" class="btn-info-chip" onclick="switchTab('tab-demo', document.querySelectorAll('.tab-btn')[1])">Tab Pendidikan Lengkap &#x25B8;</button>
+          </div>
+          <div class="chart-box" style="height:285px"><canvas id="ch-school-ov"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D. PANEL PRIORITAS WILAYAH (MATRIKS KUADRAN + RINGKASAN KELOMPOK Q1–Q4) -->
+    <div id="ov-panel-quad" class="ov-sec">
+      <div class="grid-12">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title"><span class="title-dot" style="--dot:#dc2626"></span><span id="ov-quad-title">Matriks Prioritas Wilayah (40 Kecamatan)</span></div>
+              <div class="card-sub" id="ov-quad-sub">Garis putus = rata-rata wilayah &bull; Klik titik wilayah untuk menyaring</div>
+            </div>
+            <span class="chart-pill" id="ov-qsum-pill">Kuadran Q1–Q4</span>
+          </div>
+          <div class="chart-box tall" style="height:380px"><canvas id="ch-ov-quadrant"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title"><span class="title-dot" style="--dot:#0f2942"></span><span id="ov-qsum-title">Ringkasan Kelompok Prioritas Wilayah (40 Kecamatan)</span></div>
+              <div class="card-sub" id="ov-qsum-sub">Klik nama wilayah untuk menyaring ke rincian desa/kelurahan</div>
+            </div>
+          </div>
+          <div class="quad-prop-wrap" id="ov-quad-prop"></div>
+          <div class="quad-grid" id="ov-quad-summary"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1002,7 +1357,7 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
 <div class="modal-backdrop" id="modal-info" onclick="if(event.target===this) closeModal('modal-info')">
   <div class="modal-card">
     <div class="modal-head">
-      <h3>&#x24D8; Penjelasan Indeks Kerentanan Wilayah (0–100)</h3>
+      <h3>&#x24D8; Penjelasan Indeks Kerentanan Wilayah</h3>
       <button class="modal-close" onclick="closeModal('modal-info')">&times;</button>
     </div>
     <div class="modal-body">
@@ -1304,7 +1659,11 @@ const STATE = {
   kec: 'ALL',
   desa: 'ALL',
   zoom: 1,
-  activeTab: 'tab-overview'
+  activeTab: 'tab-overview',
+  popSubMode: 'penduduk',
+  prodAgeGroup: '19_64',
+  rankTier: 'ALL',
+  rankQuery: ''
 };
 
 const CHARTS = {};
@@ -1422,7 +1781,7 @@ function getFilteredData() {
       }
       if (STATE.kec !== 'ALL') {
         const dk = dName;
-        if (!desaMap[dk]) { desaMap[dk] = emptyAgg(); desaMap[dk].tipe = r[C.TIPE]; desaMap[dk].kec = kName; }
+        if (!desaMap[dk]) { desaMap[dk] = emptyAgg(); desaMap[dk].tipe = r[C.TIPE]; desaMap[dk].kec = kName; desaMap[dk].desa = dName; }
         addRow(desaMap[dk], r);
       }
     }
@@ -1446,15 +1805,74 @@ function getFilteredData() {
   return { countyAll, scopeAgg, kecMap, desaMap };
 }
 
+function calcProdGroups(o) {
+  const u13_15 = o[C.U13_15] || 0;
+  const u16_18 = o[C.U16_18] || 0;
+  const u19_35 = (o[C.U19_25] || 0) + (o[C.U26_35] || 0);
+  const u36_59 = Math.max(0, (o[C.PEND] || 0) - ((o[C.U0_6]||0) + (o[C.U7_12]||0) + u13_15 + u16_18 + u19_35 + (o[C.LANSIA]||0)));
+  const u36_64 = u36_59 + ((o[C.LANSIA] || 0) * 0.25);
+
+  const nonSchoolTotal = (o[C.BLM_SKLH] || 0) + (o[C.TDK_SKLH] || 0);
+  const nonSchoolRatio = o[C.PEND] > 0 ? Math.min(1, nonSchoolTotal / o[C.PEND]) : 0.7;
+  const est15_18_unemp = Math.min((o[C.PROD_TDK] || 0) * 0.35, (o[C.ATS] || 0) * 0.55);
+  const u19_64_unemp = Math.max(0, Math.round((o[C.PROD_TDK] || 0) - est15_18_unemp));
+
+  const w19_35 = u19_35 * Math.min(1, nonSchoolRatio * 0.92);
+  const w36_64 = u36_64 * Math.min(1, nonSchoolRatio * 1.05);
+  const wTot = w19_35 + w36_64;
+
+  const u19_35_unemp = wTot > 0 ? Math.round(u19_64_unemp * (w19_35 / wTot)) : Math.round(u19_64_unemp * 0.45);
+  const u36_64_unemp = Math.max(0, u19_64_unemp - u19_35_unemp);
+
+  return {
+    u19_64_unemp, u19_35_unemp, u36_64_unemp,
+    pop19_64: Math.max(1, Math.round(u19_35 + u36_64)),
+    pop19_35: Math.max(1, Math.round(u19_35)),
+    pop36_64: Math.max(1, Math.round(u36_64))
+  };
+}
+
+function calcProdUnemp(o, grp) {
+  const g = calcProdGroups(o);
+  if (grp === '19_35') return g.u19_35_unemp;
+  if (grp === '36_64') return g.u36_64_unemp;
+  return g.u19_64_unemp;
+}
+
+function calcProdPop(o, grp) {
+  const g = calcProdGroups(o);
+  if (grp === '19_35') return g.pop19_35;
+  if (grp === '36_64') return g.pop36_64;
+  return g.pop19_64;
+}
+
 const MAP_METRICS = {
-  vuln:       { label:'Indeks Kerentanan Wilayah (0–100)', get: o => o.vuln, fmt: v => v.toFixed(1).replace('.',','), pal:['#e0f2fe','#7dd3fc','#fde047','#fb923c','#dc2626'] },
-  penduduk:   { label:'Jumlah Penduduk (Jiwa)',            get: o => o[C.PEND], fmt: FNUM, pal:['#eff6ff','#bfdbfe','#60a5fa','#2563eb','#1e3a8a'] },
-  kk:         { label:'Jumlah Keluarga (KK)',              get: o => o[C.KK], fmt: FNUM, pal:['#f0fdfa','#99f6e4','#2dd4bf','#0d9488','#115e59'] },
-  pct_d1:     { label:'% Penduduk Desil 1',                get: o => o.rates.pct_d1, fmt: FPCT, pal:['#fef3c7','#fcd34d','#f59e0b','#ea580c','#b91c1c'] },
-  pct_rtlh:   { label:'% Keluarga RTLH (Fisik)',           get: o => o.rates.pct_rtlh, fmt: FPCT, pal:['#fff7ed','#fed7aa','#fb923c','#ea580c','#9a3412'] },
-  ats:        { label:'Anak Tidak Sekolah (ATS)',          get: o => o[C.ATS], fmt: FNUM, pal:['#faf5ff','#e9d5ff','#c084fc','#9333ea','#581c87'] },
-  pct_nonpbi: { label:'% Individu Non-PBI Kesehatan',      get: o => o.rates.pct_nonpbi, fmt: FPCT, pal:['#f0fdf4','#bbf7d0','#fbbf24','#f97316','#dc2626'] },
-  gizi:       { label:'Masalah Gizi (Stunting/Wasting)',   get: o => o[C.GIZI], fmt: FNUM, pal:['#fff1f2','#fecdd3','#fb7185','#e11d48','#881337'] }
+  vuln:       { label:'Indeks Kerentanan Wilayah', get: o => o.vuln, fmt: v => v.toFixed(1).replace('.',','), pal:['#e0f2fe','#7dd3fc','#fde047','#fb923c','#dc2626'] },
+  penduduk_kk:{
+    get label() { return STATE.popSubMode === 'kk' ? 'Jumlah Keluarga (KK)' : 'Jumlah Penduduk (Jiwa)'; },
+    get: o => STATE.popSubMode === 'kk' ? o[C.KK] : o[C.PEND],
+    fmt: FNUM,
+    get pal() {
+      return STATE.popSubMode === 'kk'
+        ? ['#f0fdfa','#99f6e4','#2dd4bf','#0d9488','#115e59']
+        : ['#eff6ff','#bfdbfe','#60a5fa','#2563eb','#1e3a8a'];
+    }
+  },
+  pct_d1:     { label:'% Penduduk Desil 1',              get: o => o.rates.pct_d1, fmt: FPCT, pal:['#fef3c7','#fcd34d','#f59e0b','#ea580c','#b91c1c'] },
+  pct_rtlh:   { label:'% Keluarga RTLH (Fisik)',         get: o => o.rates.pct_rtlh, fmt: FPCT, pal:['#fff7ed','#fed7aa','#fb923c','#ea580c','#9a3412'] },
+  ats:        { label:'Anak Tidak Sekolah (ATS)',        get: o => o[C.ATS], fmt: FNUM, pal:['#faf5ff','#e9d5ff','#c084fc','#9333ea','#581c87'] },
+  pct_nonpbi: { label:'% Individu Belum PBI Kesehatan',  get: o => o.rates.pct_nonpbi, fmt: FPCT, pal:['#f0fdf4','#bbf7d0','#fbbf24','#f97316','#dc2626'] },
+  gizi:       { label:'Masalah Gizi (Stunting/Wasting)', get: o => o[C.GIZI], fmt: FNUM, pal:['#fff1f2','#fecdd3','#fb7185','#e11d48','#881337'] },
+  prod_unemp: {
+    get label() {
+      if (STATE.prodAgeGroup === '19_35') return 'Usia Produktif Tdk Bekerja (19–35 Thn, Non-Sekolah)';
+      if (STATE.prodAgeGroup === '36_64') return 'Usia Produktif Tdk Bekerja (36–64 Thn, Non-Sekolah)';
+      return 'Usia Produktif Tdk Bekerja (19–64 Thn, Non-Sekolah)';
+    },
+    get: o => calcProdUnemp(o, STATE.prodAgeGroup),
+    fmt: FNUM,
+    pal:['#f0f9ff','#bae6fd','#38bdf8','#0284c7','#0c4a6e']
+  }
 };
 
 function interpColor(hexList, t) {
@@ -1542,10 +1960,18 @@ function setTipe(val) {
   renderAll();
 }
 
+function resetRankControls() {
+  STATE.rankTier = 'ALL';
+  STATE.rankQuery = '';
+  const rkSearch = document.getElementById('rk-search');
+  if (rkSearch) rkSearch.value = '';
+}
+
 function clickMapKec(k) {
   if (!DB.kecs.includes(k)) return;
   STATE.kec = (STATE.kec === k) ? 'ALL' : k;
   STATE.desa = 'ALL';
+  resetRankControls();
   document.getElementById('sel-kec').value = STATE.kec;
   populateDesaDropdown();
   renderAll();
@@ -1554,6 +1980,7 @@ function clickMapKec(k) {
 function onKecDropdown() {
   STATE.kec = document.getElementById('sel-kec').value;
   STATE.desa = 'ALL';
+  resetRankControls();
   populateDesaDropdown();
   renderAll();
 }
@@ -1596,6 +2023,18 @@ function resetAll() {
   STATE.tipe = 'ALL';
   STATE.kec = 'ALL';
   STATE.desa = 'ALL';
+  STATE.popSubMode = 'penduduk';
+  STATE.prodAgeGroup = '19_64';
+  STATE.rankTier = 'ALL';
+  STATE.rankQuery = '';
+  const rkSearch = document.getElementById('rk-search');
+  if (rkSearch) rkSearch.value = '';
+  document.querySelectorAll('#pop-sub-bar .mm-sub-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.popmode === 'penduduk');
+  });
+  document.querySelectorAll('#prod-sub-bar .mm-sub-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.age === '19_64');
+  });
   document.getElementById('sel-desil').value = '1,2,3,4,5';
   document.getElementById('sel-kec').value = 'ALL';
   document.querySelectorAll('#seg-tipe .seg-btn').forEach(b => {
@@ -1603,6 +2042,7 @@ function resetAll() {
   });
   populateDesaDropdown();
   resetZoom();
+  setMapMetric('vuln');
   renderAll();
 }
 
@@ -1801,6 +2241,20 @@ function downloadUpdatedHTML() {
   if (qs) qs.innerHTML = '';
   const qp = clone.querySelector('#quad-prop');
   if (qp) qp.innerHTML = '';
+  const ovqs = clone.querySelector('#ov-quad-summary');
+  if (ovqs) ovqs.innerHTML = '';
+  const ovqp = clone.querySelector('#ov-quad-prop');
+  if (ovqp) ovqp.innerHTML = '';
+  const dtb = clone.querySelector('#desil-table-body');
+  if (dtb) dtb.innerHTML = '';
+  const dtf = clone.querySelector('#desil-table-foot');
+  if (dtf) dtf.innerHTML = '';
+  const rkl = clone.querySelector('#rk-list');
+  if (rkl) rkl.innerHTML = '';
+  const rkt = clone.querySelector('#rk-tier-pills');
+  if (rkt) rkt.innerHTML = '';
+  const rkd = clone.querySelector('#rk-dist-bar');
+  if (rkd) rkd.innerHTML = '';
   const selKec = clone.querySelector('#sel-kec');
   if (selKec) selKec.innerHTML = '<option value="ALL">Semua Kecamatan</option>';
 
@@ -1927,6 +2381,59 @@ function renderKPIs({ scopeAgg, countyAll }) {
   `).join('');
 }
 
+function updateOverviewPanels(val) {
+  const mKey = val || document.getElementById('map-metric').value || 'vuln';
+  const popBar = document.getElementById('pop-sub-bar');
+  const prodBar = document.getElementById('prod-sub-bar');
+  if (popBar) popBar.classList.toggle('show', mKey === 'penduduk_kk');
+  if (prodBar) prodBar.classList.toggle('show', mKey === 'prod_unemp');
+
+  const pVuln = document.getElementById('ov-panel-vuln');
+  const pPop  = document.getElementById('ov-panel-pop');
+  const pAts  = document.getElementById('ov-panel-ats');
+  const pQuad = document.getElementById('ov-panel-quad');
+
+  if (pVuln) pVuln.classList.toggle('active', mKey === 'vuln');
+  if (pPop)  pPop.classList.toggle('active', mKey === 'penduduk_kk');
+  if (pAts)  pAts.classList.toggle('active', mKey === 'ats');
+  if (pQuad) pQuad.classList.toggle('active', mKey !== 'penduduk_kk' && mKey !== 'vuln');
+
+  setTimeout(() => {
+    ['ch-desil', 'ch-ats-ov', 'ch-school-ov', 'ch-ov-quadrant'].forEach(cid => {
+      if (CHARTS[cid]) CHARTS[cid].resize();
+    });
+  }, 40);
+}
+
+function setMapMetric(val) {
+  const inp = document.getElementById('map-metric');
+  if (inp) inp.value = val;
+  STATE.rankTier = 'ALL';
+  document.querySelectorAll('#map-metric-pills .mm-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.val === val);
+  });
+  updateOverviewPanels(val);
+  renderMapOnly();
+  if (LAST_DATA) renderOverviewQuad(LAST_DATA);
+}
+
+function setPopSubMode(mode) {
+  STATE.popSubMode = mode;
+  document.querySelectorAll('#pop-sub-bar .mm-sub-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.popmode === mode);
+  });
+  renderMapOnly();
+}
+
+function setProdAgeGroup(grp) {
+  STATE.prodAgeGroup = grp;
+  document.querySelectorAll('#prod-sub-bar .mm-sub-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.age === grp);
+  });
+  renderMapOnly();
+  if (LAST_DATA) renderOverviewQuad(LAST_DATA);
+}
+
 function renderMapOnly() {
   if (!LAST_DATA) return;
   const mKey = document.getElementById('map-metric').value;
@@ -1971,9 +2478,13 @@ function showMapTip(ev, k) {
       <div class="tt-row"><span>Status Filter:</span><b>Tidak ada data pada filter ini</b></div>
     `;
   } else {
+    const extraRow = mKey === 'prod_unemp'
+      ? `<div class="tt-row"><span>Rincian 19–35 | 36–64 Thn:</span><b>${FNUM(calcProdUnemp(o,'19_35'))} | ${FNUM(calcProdUnemp(o,'36_64'))}</b></div>`
+      : '';
     tip.innerHTML = `
       <div class="tt-title"><span>Kec. ${titleCase(k)}</span><span class="badge-tier ${o.tier.cls}">${o.vuln}</span></div>
       <div class="tt-row"><span>${m.label}:</span><b>${m.fmt(m.get(o))}</b></div>
+      ${extraRow}
       <div class="tt-row"><span>Penduduk / KK:</span><b>${FNUM(o[C.PEND])} / ${FNUM(o[C.KK])}</b></div>
       <div class="tt-row"><span>% Desil 1 | % RTLH:</span><b>${FPCT(o.rates.pct_d1)} | ${FPCT(o.rates.pct_rtlh)}</b></div>
       <div class="tt-row"><span>ATS (7–18) | Gizi:</span><b>${FNUM(o[C.ATS])} | ${FNUM(o[C.GIZI])}</b></div>
@@ -2159,71 +2670,616 @@ function renderOverviewCharts({ scopeAgg, kecMap, desaMap }) {
       }
     }
   });
+
+  // Populate Desil breakdown table in Jumlah Penduduk & Keluarga view
+  const dtb = document.getElementById('desil-table-body');
+  const dtf = document.getElementById('desil-table-foot');
+  if (dtb && dtf) {
+    const totP = s[C.PEND] || 0;
+    const totK = s[C.KK] || 0;
+    dtb.innerHTML = [1,2,3,4,5].map(d => {
+      const dp = s.d_pend[d] || 0;
+      const dk = s.d_kk[d] || 0;
+      const ratio = dk > 0 ? (dp / dk).toFixed(2).replace('.',',') : '-';
+      return `<tr>
+        <td><span class="d-badge">Desil ${d}</span></td>
+        <td><b>${FNUM(dp)}</b></td>
+        <td>${FPCT(PCT(dp, totP))}</td>
+        <td><b>${FNUM(dk)}</b></td>
+        <td>${FPCT(PCT(dk, totK))}</td>
+        <td>${ratio}</td>
+      </tr>`;
+    }).join('');
+    const totRatio = totK > 0 ? (totP / totK).toFixed(2).replace('.',',') : '-';
+    dtf.innerHTML = `<tr>
+      <td>Total Aktif</td>
+      <td>${FNUM(totP)}</td>
+      <td>100,0%</td>
+      <td>${FNUM(totK)}</td>
+      <td>100,0%</td>
+      <td>${totRatio}</td>
+    </tr>`;
+  }
+
+  // Render Pendidikan & ATS charts for the ATS indicator button
+  const usiaSklh = s[C.U7_12] + s[C.U13_15] + s[C.U16_18];
+  const atsPill = document.getElementById('ov-ats-pill');
+  if (atsPill) atsPill.textContent = `${FNUM(s[C.ATS])} ATS (${FPCT(PCT(s[C.ATS], usiaSklh))})`;
+
+  const cvAtsOv = document.getElementById('ch-ats-ov');
+  if (cvAtsOv) {
+    const ctxAtsOv = cvAtsOv.getContext('2d');
+    const atsGradsOv = [
+      ['#2563eb','#60a5fa'], ['#4f46e5','#818cf8'], ['#7c3aed','#a78bfa'], ['#0d9488','#2dd4bf'], ['#dc2626','#f87171']
+    ].map(p => makeGrad(ctxAtsOv, p[0], p[1], false));
+    upsertChart('ch-ats-ov', {
+      type:'bar',
+      data:{
+        labels:['Usia SD (7–12)','Usia SMP (13–15)','Usia SMA (16–18)','Siswa Aktif SD–SMP','Anak Tdk Sekolah'],
+        datasets:[{
+          label:'Jumlah Anak',
+          data:[s[C.U7_12], s[C.U13_15], s[C.U16_18], s[C.SISWA_DSR], s[C.ATS]],
+          backgroundColor:atsGradsOv,
+          borderRadius:8,
+          borderSkipped:false
+        }]
+      },
+      plugins:[valueLabelPlugin],
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        layout:{ padding:{ top:20 } },
+        plugins:{
+          legend:{ display:false },
+          valueLabelPlugin:{ enabled:true, fontSize:10.5, color:'#0f172a' },
+          tooltip:{ callbacks:{ label: ctx => ` ${FNUM(ctx.parsed.y)} anak` } }
+        },
+        scales:{
+          x:{ grid:{ display:false }, ticks:{ font:{ size:10.5, weight:'700' } } },
+          y:{ beginAtZero:true, border:{ display:false }, grid:{ color:'#eef2f7' }, ticks:{ callback:v => FCOMPACT(v) } }
+        }
+      }
+    });
+  }
+
+  const cvSchOv = document.getElementById('ch-school-ov');
+  if (cvSchOv) {
+    const schTot = s[C.MSH_SKLH] + s[C.TDK_SKLH] + s[C.BLM_SKLH];
+    upsertChart('ch-school-ov', {
+      type:'doughnut',
+      data:{
+        labels:[
+          `Masih Sekolah (${FPCT(PCT(s[C.MSH_SKLH], schTot))})`,
+          `Tdk Bersekolah Lagi (${FPCT(PCT(s[C.TDK_SKLH], schTot))})`,
+          `Blm Pernah Sekolah (${FPCT(PCT(s[C.BLM_SKLH], schTot))})`
+        ],
+        datasets:[{
+          data:[s[C.MSH_SKLH], s[C.TDK_SKLH], s[C.BLM_SKLH]],
+          backgroundColor:['#0d9488','#3b82f6','#f59e0b'],
+          hoverOffset:6,
+          borderWidth:3, borderColor:'#fff'
+        }]
+      },
+      plugins:[doughnutCenterPlugin],
+      options:{
+        responsive:true, maintainAspectRatio:false, cutout:'62%',
+        plugins:{
+          doughnutCenterPlugin:{ title:FCOMPACT(schTot), subtitle:'Terdata' },
+          legend:{ position:'right', labels:{ usePointStyle:true, pointStyle:'circle', boxWidth:8, font:{ size:11, weight:'600' } } },
+          tooltip:{ callbacks:{ label: ctx => ` ${FNUM(ctx.parsed)} jiwa` } }
+        }
+      }
+    });
+  }
+
   renderTop10Chart({ scopeAgg, kecMap, desaMap });
+  renderOverviewQuad({ scopeAgg, kecMap, desaMap });
+  updateOverviewPanels();
+}
+
+function renderOverviewQuad({ kecMap, desaMap }) {
+  const mKey = document.getElementById('map-metric').value || 'vuln';
+  if (mKey === 'penduduk_kk' || mKey === 'vuln') return;
+
+  const isDesa = STATE.kec !== 'ALL';
+  const unit = isDesa ? 'Wilayah' : 'Kecamatan';
+  const rawKeys = isDesa
+    ? Object.keys(desaMap).filter(d => desaMap[d][C.PEND] > 0)
+    : DB.kecs.filter(k => kecMap[k][C.PEND] > 0);
+
+  const cfgMap = {
+    vuln: {
+      title: 'Indeks Kerentanan Wilayah',
+      sub: 'Sumbu X: Volume Penduduk | Sumbu Y: Indeks Kerentanan',
+      pill: 'Skor Komposit × Populasi',
+      xLabel: 'Volume Penduduk (Jiwa)',
+      yLabel: 'Indeks Kerentanan Wilayah',
+      yMax: 100,
+      yIsPct: false,
+      getX: o => o[C.PEND],
+      getY: o => o.vuln,
+      getMetric: o => o[C.PEND],
+      fmtChip: o => o.vuln.toFixed(0),
+      fmtY: v => v.toFixed(1).replace('.',','),
+      fmtStat: sumM => `${FNUM(sumM)} jiwa`
+    },
+    pct_d1: {
+      title: '% Penduduk Desil 1',
+      sub: 'Sumbu X: Volume Penduduk | Sumbu Y: % Penduduk Desil 1',
+      pill: '% Desil 1 × Populasi',
+      xLabel: 'Volume Penduduk (Jiwa)',
+      yLabel: '% Penduduk Desil 1',
+      yMax: undefined,
+      yIsPct: true,
+      getX: o => o[C.PEND],
+      getY: o => o.rates.pct_d1,
+      getMetric: o => o.d_pend[1] || 0,
+      fmtChip: o => FPCT(o.rates.pct_d1),
+      fmtY: v => FPCT(v),
+      fmtStat: sumM => `${FNUM(sumM)} jiwa D1`
+    },
+    pct_rtlh: {
+      title: '% Keluarga RTLH (Fisik)',
+      sub: 'Sumbu X: Jumlah Keluarga (KK) | Sumbu Y: % Keluarga RTLH',
+      pill: '% RTLH × Jumlah KK',
+      xLabel: 'Jumlah Keluarga (KK)',
+      yLabel: '% Keluarga RTLH (Fisik)',
+      yMax: undefined,
+      yIsPct: true,
+      getX: o => o[C.KK],
+      getY: o => o.rates.pct_rtlh,
+      getMetric: o => o[C.RTLH] || 0,
+      fmtChip: o => FPCT(o.rates.pct_rtlh),
+      fmtY: v => FPCT(v),
+      fmtStat: sumM => `${FNUM(sumM)} KK RTLH`
+    },
+    ats: {
+      title: 'Anak Tidak Sekolah (ATS)',
+      sub: 'Sumbu X: Populasi Usia Sekolah (7–18 Thn) | Sumbu Y: % ATS',
+      pill: 'Rasio ATS × Usia 7–18',
+      xLabel: 'Populasi Usia 7–18 Thn (Anak)',
+      yLabel: '% Anak Tidak Sekolah (ATS)',
+      yMax: undefined,
+      yIsPct: true,
+      getX: o => (o[C.U7_12] + o[C.U13_15] + o[C.U16_18]),
+      getY: o => o.rates.pct_ats,
+      getMetric: o => o[C.ATS] || 0,
+      fmtChip: o => FNUM(o[C.ATS]),
+      fmtY: v => FPCT(v),
+      fmtStat: sumM => `${FNUM(sumM)} anak ATS`
+    },
+    pct_nonpbi: {
+      title: '% Individu Belum PBI',
+      sub: 'Sumbu X: Volume Penduduk | Sumbu Y: % Individu Belum PBI',
+      pill: '% Belum PBI × Populasi',
+      xLabel: 'Volume Penduduk (Jiwa)',
+      yLabel: '% Individu Belum PBI',
+      yMax: undefined,
+      yIsPct: true,
+      getX: o => o[C.PEND],
+      getY: o => o.rates.pct_nonpbi,
+      getMetric: o => o[C.IND_NONPBI] || 0,
+      fmtChip: o => FPCT(o.rates.pct_nonpbi),
+      fmtY: v => FPCT(v),
+      fmtStat: sumM => `${FNUM(sumM)} jiwa Non-PBI`
+    },
+    gizi: {
+      title: 'Masalah Gizi (Stunting/Wasting)',
+      sub: 'Sumbu X: Populasi Usia 0–6 Thn | Sumbu Y: % Kasus Masalah Gizi',
+      pill: 'Rasio Gizi × Usia 0–6',
+      xLabel: 'Populasi Usia 0–6 Thn (Anak)',
+      yLabel: '% Kasus Masalah Gizi',
+      yMax: undefined,
+      yIsPct: true,
+      getX: o => o[C.U0_6] || 0,
+      getY: o => PCT(o[C.GIZI], o[C.U0_6]),
+      getMetric: o => o[C.GIZI] || 0,
+      fmtChip: o => FNUM(o[C.GIZI]),
+      fmtY: v => FPCT(v),
+      fmtStat: sumM => `${FNUM(sumM)} kasus gizi`
+    },
+    prod_unemp: {
+      get title() {
+        const lbl = STATE.prodAgeGroup === '19_35' ? '19–35 Thn' : (STATE.prodAgeGroup === '36_64' ? '36–64 Thn' : '19–64 Thn');
+        return `Prod. Tidak Bekerja (${lbl}, Non-Sekolah)`;
+      },
+      sub: 'Sumbu X: Populasi Usia Produktif | Sumbu Y: % Tidak Bekerja (Non-Sekolah)',
+      pill: '% Tdk Kerja × Usia Prod.',
+      xLabel: 'Populasi Usia Produktif (Jiwa)',
+      yLabel: '% Produktif Tidak Bekerja',
+      yMax: undefined,
+      yIsPct: true,
+      getX: o => calcProdPop(o, STATE.prodAgeGroup),
+      getY: o => PCT(calcProdUnemp(o, STATE.prodAgeGroup), calcProdPop(o, STATE.prodAgeGroup)),
+      getMetric: o => calcProdUnemp(o, STATE.prodAgeGroup),
+      fmtChip: o => FCOMPACT(calcProdUnemp(o, STATE.prodAgeGroup)),
+      fmtY: v => FPCT(v),
+      fmtStat: sumM => `${FNUM(sumM)} jiwa`
+    }
+  };
+
+  const cfg = cfgMap[mKey] || cfgMap.vuln;
+  const items = rawKeys.map(raw => {
+    const o = isDesa ? desaMap[raw] : kecMap[raw];
+    return {
+      name: titleCase(raw),
+      raw,
+      o,
+      x: cfg.getX(o),
+      y: cfg.getY(o),
+      metricVal: cfg.getMetric(o),
+      chipVal: cfg.fmtChip(o)
+    };
+  });
+
+  const avgX = items.reduce((a,b) => a + b.x, 0) / (items.length || 1);
+  const avgY = items.reduce((a,b) => a + b.y, 0) / (items.length || 1);
+
+  const q1 = items.filter(i => i.x >= avgX && i.y >= avgY).sort((a,b) => b.y - a.y);
+  const q2 = items.filter(i => i.x < avgX  && i.y >= avgY).sort((a,b) => b.y - a.y);
+  const q3 = items.filter(i => i.x >= avgX && i.y < avgY).sort((a,b) => b.x - a.x);
+  const q4 = items.filter(i => i.x < avgX  && i.y < avgY).sort((a,b) => b.y - a.y);
+
+  const totalCount = items.length;
+  const qTtlEl = document.getElementById('ov-quad-title');
+  const qSubEl = document.getElementById('ov-quad-sub');
+  if (qTtlEl) {
+    qTtlEl.textContent = isDesa
+      ? `Matriks Prioritas (${cfg.title}) — Kec. ${titleCase(STATE.kec)} (${totalCount} ${unit})`
+      : `Matriks Prioritas Wilayah — ${cfg.title} (${totalCount} Kecamatan)`;
+  }
+  if (qSubEl) {
+    qSubEl.textContent = `${cfg.sub} • Garis putus = rata-rata wilayah`;
+  }
+
+  const labelSet = new Set([
+    ...q1.slice(0, 5).map(i => i.raw),
+    ...q2.slice(0, 3).map(i => i.raw),
+    ...q3.slice(0, 2).map(i => i.raw),
+    ...q4.slice(0, 2).map(i => i.raw)
+  ]);
+
+  if (document.getElementById('ch-ov-quadrant')) {
+    const yScaleOpts = {
+      beginAtZero: true,
+      grid: { color:'#eef2f7' },
+      title: { display:true, text: cfg.yLabel, font:{ weight:'700' } },
+      ticks: { callback: v => cfg.yIsPct ? v + '%' : v }
+    };
+    if (cfg.yMax !== undefined) yScaleOpts.max = cfg.yMax;
+
+    upsertChart('ch-ov-quadrant', {
+      type:'scatter',
+      data:{
+        datasets:[
+          { label:`Q1 Kritis (${q1.length})`,         data: q1, backgroundColor:'rgba(220,38,38,.88)', borderColor:'#fff', borderWidth:1.8, pointRadius:7.5, pointHoverRadius:10.5 },
+          { label:`Q2 Fokus Intensif (${q2.length})`, data: q2, backgroundColor:'rgba(217,119,6,.88)', borderColor:'#fff', borderWidth:1.8, pointRadius:7,   pointHoverRadius:10 },
+          { label:`Q3 Skala Volume (${q3.length})`,   data: q3, backgroundColor:'rgba(37,99,235,.88)', borderColor:'#fff', borderWidth:1.8, pointRadius:7,   pointHoverRadius:10 },
+          { label:`Q4 Pemeliharaan (${q4.length})`,   data: q4, backgroundColor:'rgba(13,148,136,.88)',borderColor:'#fff', borderWidth:1.8, pointRadius:6.5, pointHoverRadius:9.5 }
+        ]
+      },
+      plugins:[quadrantZonesPlugin],
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        onClick: (_, els, chart) => {
+          if (!els.length) return;
+          const pt = chart.data.datasets[els[0].datasetIndex].data[els[0].index];
+          selectQuadRegion(pt.raw, isDesa);
+        },
+        plugins:{
+          quadrantZonesPlugin:{ avgX, avgY, labelSet },
+          legend:{ position:'bottom', labels:{ usePointStyle:true, pointStyle:'circle', boxWidth:8, font:{ size:11, weight:'700' }, padding:12 } },
+          tooltip:{ callbacks:{ label: ctx => ` ${ctx.raw.name}: ${FNUM(ctx.raw.x)} | ${cfg.yLabel}: ${cfg.fmtY(ctx.raw.y)}` } }
+        },
+        scales:{
+          x:{ beginAtZero:true, grid:{ color:'#eef2f7' }, ticks:{ callback:v => FCOMPACT(v) }, title:{ display:true, text: cfg.xLabel, font:{ weight:'700' } } },
+          y: yScaleOpts
+        }
+      }
+    });
+  }
+
+  const groups = [
+    { key:'Q1', title:'Kuadran I — Prioritas Kritis', desc:'Skala sasaran besar & tingkat keparahan tinggi', color:'#dc2626', cls:'t-crit', list:q1 },
+    { key:'Q2', title:'Kuadran II — Fokus Intensif',  desc:'Tingkat keparahan tinggi, skala wilayah lebih kecil', color:'#d97706', cls:'t-warn', list:q2 },
+    { key:'Q3', title:'Kuadran III — Skala Volume',   desc:'Skala sasaran besar, keparahan di bawah rata-rata', color:'#2563eb', cls:'t-mod', list:q3 },
+    { key:'Q4', title:'Kuadran IV — Pemeliharaan',    desc:'Skala sasaran & tingkat keparahan relatif terkendali', color:'#0d9488', cls:'t-safe', list:q4 }
+  ];
+
+  const ttlEl = document.getElementById('ov-qsum-title');
+  const subEl = document.getElementById('ov-qsum-sub');
+  const pillEl = document.getElementById('ov-qsum-pill');
+  if (ttlEl) {
+    ttlEl.textContent = isDesa
+      ? `Ringkasan Kelompok Prioritas — Kec. ${titleCase(STATE.kec)} (${totalCount} ${unit})`
+      : `Ringkasan Kelompok Prioritas (${totalCount} Kecamatan)`;
+  }
+  if (subEl) {
+    subEl.textContent = isDesa
+      ? `Klik nama desa/kelurahan untuk melihat profil mikro • Fokus: ${cfg.title}`
+      : `Klik nama kecamatan untuk menyaring rincian desa/kelurahan • Fokus: ${cfg.title}`;
+  }
+  if (pillEl) pillEl.textContent = cfg.pill;
+
+  const tot = totalCount || 1;
+  const propEl = document.getElementById('ov-quad-prop');
+  if (propEl) {
+    propEl.innerHTML = `
+      <div class="quad-prop-bar">
+        ${groups.map(g => `<div class="qp-seg" style="width:${(g.list.length/tot*100).toFixed(1)}%;background:${g.color}" title="${g.title}: ${g.list.length} ${unit}"></div>`).join('')}
+      </div>
+      <div class="quad-prop-leg">
+        ${groups.map(g => `<span><i style="background:${g.color}"></i>${g.key}: <b>${g.list.length}</b> (${FPCT(g.list.length/tot*100)})</span>`).join('')}
+      </div>
+    `;
+  }
+
+  const sumEl = document.getElementById('ov-quad-summary');
+  if (sumEl) {
+    sumEl.innerHTML = groups.map(g => {
+      const sumMetric = g.list.reduce((a,b) => a + b.metricVal, 0);
+      const chips = g.list.length
+        ? g.list.map(it => {
+            const isAct = isDesa ? (STATE.desa === it.raw) : (STATE.kec === it.raw);
+            const safeRaw = it.raw.replace(/'/g, "\\'");
+            return `<button type="button" class="q-chip ${isAct?'active':''}" onclick="selectQuadRegion('${safeRaw}', ${isDesa})" title="Penduduk: ${FNUM(it.o[C.PEND])} jiwa | ${cfg.title}: ${it.chipVal}"><span>${it.name}</span><span class="qs">${it.chipVal}</span></button>`;
+          }).join('')
+        : '<span class="q-empty">Tidak ada wilayah pada kelompok ini</span>';
+      return `
+        <div class="q-card" style="--qc:${g.color}">
+          <div class="q-head">
+            <div>
+              <div class="q-title">${g.title}</div>
+              <div class="q-desc">${g.desc}</div>
+            </div>
+            <div class="q-stat">
+              <span class="q-count ${g.cls}">${g.list.length} ${unit}</span>
+              <div class="q-pop">${cfg.fmtStat(sumMetric)}</div>
+            </div>
+          </div>
+          <div class="q-chips">${chips}</div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+function setRankTier(tierKey) {
+  STATE.rankTier = (STATE.rankTier === tierKey) ? 'ALL' : tierKey;
+  if (LAST_DATA) renderTop10Chart(LAST_DATA);
+}
+
+function onRankSearch() {
+  const inp = document.getElementById('rk-search');
+  STATE.rankQuery = inp ? inp.value.trim().toLowerCase() : '';
+  if (LAST_DATA) renderTop10Chart(LAST_DATA);
+}
+
+function clearKecFilter() {
+  STATE.kec = 'ALL';
+  STATE.desa = 'ALL';
+  resetRankControls();
+  document.getElementById('sel-kec').value = 'ALL';
+  populateDesaDropdown();
+  renderAll();
+}
+
+function selectRankRegion(kecRaw, desaRaw) {
+  if (!desaRaw) {
+    clickMapKec(kecRaw);
+    return;
+  }
+  if (STATE.kec === kecRaw && STATE.desa === desaRaw) {
+    STATE.desa = 'ALL';
+    document.getElementById('sel-desa').value = 'ALL';
+    renderAll();
+  } else {
+    STATE.kec = kecRaw;
+    document.getElementById('sel-kec').value = kecRaw;
+    populateDesaDropdown();
+    STATE.desa = desaRaw;
+    document.getElementById('sel-desa').value = desaRaw;
+    renderAll();
+  }
+}
+
+function getMetricUnit(mKey) {
+  if (mKey === 'vuln') return 'Indeks';
+  if (mKey === 'penduduk_kk') return STATE.popSubMode === 'kk' ? 'KK' : 'Jiwa';
+  if (mKey === 'pct_d1') return '% Desil 1';
+  if (mKey === 'pct_rtlh') return '% RTLH';
+  if (mKey === 'ats') return 'Anak ATS';
+  if (mKey === 'pct_nonpbi') return '% Non-PBI';
+  if (mKey === 'gizi') return 'Kasus Gizi';
+  if (mKey === 'prod_unemp') return 'Jiwa';
+  return '';
 }
 
 function renderTop10Chart({ kecMap, desaMap }) {
-  const mKey = document.getElementById('map-metric').value;
+  const mKey = document.getElementById('map-metric').value || 'vuln';
   const m = MAP_METRICS[mKey];
-  const isDesa = STATE.kec !== 'ALL';
-  const entries = isDesa
-    ? Object.keys(desaMap).filter(d => desaMap[d][C.PEND] > 0).map(d => ({ name:titleCase(d), val:m.get(desaMap[d]), raw:d }))
-    : DB.kecs.filter(k => kecMap[k][C.PEND] > 0).map(k => ({ name:titleCase(k), val:m.get(kecMap[k]), raw:k }));
-  entries.sort((a,b) => b.val - a.val);
-  const top = entries.slice(0, 10);
+  const isSingleKec = STATE.kec !== 'ALL';
 
-  document.getElementById('top10-title').textContent = isDesa
-    ? `Top ${top.length} di Kec. ${titleCase(STATE.kec)} — ${m.label}`
-    : `Top ${top.length} Kecamatan — ${m.label}`;
-  document.getElementById('top10-sub').textContent = isDesa
-    ? 'Klik batang untuk memfilter detail mikro wilayah tersebut'
-    : 'Klik batang kecamatan untuk langsung menyaring dashboard';
+  const pillEl = document.getElementById('top10-mode-pill');
+  const backEl = document.getElementById('rk-back-btn');
+  const searchEl = document.getElementById('rk-search');
+  if (backEl) backEl.classList.toggle('show', isSingleKec);
+  if (searchEl) {
+    searchEl.placeholder = isSingleKec
+      ? `Cari desa/kelurahan di Kec. ${titleCase(STATE.kec)}...`
+      : 'Cari nama kecamatan...';
+  }
 
-  const ctxT = document.getElementById('ch-top10').getContext('2d');
-  const gRed = makeGrad(ctxT, '#ef4444', '#b91c1c', true);
-  const gAmb = makeGrad(ctxT, '#fbbf24', '#d97706', true);
-  const gBlu = makeGrad(ctxT, '#60a5fa', '#1d4ed8', true);
+  let entries = [];
+  if (isSingleKec) {
+    entries = Object.keys(desaMap)
+      .filter(d => desaMap[d][C.PEND] > 0)
+      .map(d => ({
+        name: titleCase(d),
+        kecName: titleCase(STATE.kec),
+        kecRaw: STATE.kec,
+        desaRaw: d,
+        tipe: desaMap[d].tipe,
+        val: m.get(desaMap[d]),
+        o: desaMap[d]
+      }));
+  } else {
+    entries = DB.kecs
+      .filter(k => kecMap[k] && kecMap[k][C.PEND] > 0)
+      .map(k => ({
+        name: titleCase(k),
+        kecName: '',
+        kecRaw: k,
+        desaRaw: '',
+        tipe: -1,
+        val: m.get(kecMap[k]),
+        o: kecMap[k]
+      }));
+  }
 
-  upsertChart('ch-top10', {
-    type:'bar',
-    data:{
-      labels: top.map(x => x.name),
-      datasets:[{
-        label: m.label,
-        data: top.map(x => x.val),
-        backgroundColor: top.map((_,i) => i<3 ? gRed : (i<6 ? gAmb : gBlu)),
-        borderRadius:7,
-        borderSkipped:false,
-        barThickness:16
-      }]
-    },
-    plugins:[valueLabelPlugin],
-    options:{
-      indexAxis:'y', responsive:true, maintainAspectRatio:false,
-      layout:{ padding:{ right:52 } },
-      onClick: (_, els) => {
-        if (!els.length) return;
-        const item = top[els[0].index];
-        if (!isDesa) clickMapKec(item.raw);
-        else {
-          STATE.desa = (STATE.desa === item.raw) ? 'ALL' : item.raw;
-          document.getElementById('sel-desa').value = STATE.desa;
-          renderAll();
-        }
-      },
-      plugins:{
-        legend:{ display:false },
-        valueLabelPlugin:{ enabled:true, fontSize:10.5, color:'#0f172a', formatter: v => m.fmt(v) },
-        tooltip:{ callbacks:{ label: ctx => ` ${m.label}: ${m.fmt(ctx.parsed.x)}` } }
-      },
-      scales:{
-        x:{ beginAtZero:true, border:{ display:false }, grid:{ color:'#eef2f7' }, ticks:{ callback:v => mKey.startsWith('pct_') ? v+'%' : FCOMPACT(v) } },
-        y:{ grid:{ display:false }, ticks:{ font:{ size:11, weight:'700' }, color:'#1e293b' } }
-      }
+  entries.sort((a, b) => b.val - a.val);
+  const totalN = entries.length;
+  const maxVal = totalN ? Math.max(...entries.map(e => e.val), 0.0001) : 1;
+
+  if (pillEl) {
+    pillEl.style.display = isSingleKec ? 'none' : 'inline-block';
+    pillEl.textContent = `${totalN} Kecamatan`;
+  }
+
+  const TIER_DEFS = mKey === 'vuln'
+    ? [
+        { key:'crit', label:'Prioritas Kritis',   short:'Kritis',     color:'#dc2626', pillCls:'t-crit', grad:'linear-gradient(90deg,#f87171,#dc2626)' },
+        { key:'warn', label:'Perhatian Khusus',   short:'Perhatian',  color:'#d97706', pillCls:'t-warn', grad:'linear-gradient(90deg,#fbbf24,#d97706)' },
+        { key:'mod',  label:'Moderat / Pantau',   short:'Moderat',    color:'#2563eb', pillCls:'t-mod',  grad:'linear-gradient(90deg,#60a5fa,#2563eb)' },
+        { key:'safe', label:'Relatif Terkendali', short:'Terkendali', color:'#0d9488', pillCls:'t-safe', grad:'linear-gradient(90deg,#2dd4bf,#0d9488)' }
+      ]
+    : [
+        { key:'crit', label:'Prioritas Utama',    short:'Prioritas 1', color:'#dc2626', pillCls:'t-crit', grad:'linear-gradient(90deg,#f87171,#dc2626)' },
+        { key:'warn', label:'Prioritas Menengah', short:'Prioritas 2', color:'#d97706', pillCls:'t-warn', grad:'linear-gradient(90deg,#fbbf24,#d97706)' },
+        { key:'mod',  label:'Pantau',             short:'Pantau',      color:'#2563eb', pillCls:'t-mod',  grad:'linear-gradient(90deg,#60a5fa,#2563eb)' },
+        { key:'safe', label:'Terkendali',         short:'Terkendali',  color:'#0d9488', pillCls:'t-safe', grad:'linear-gradient(90deg,#2dd4bf,#0d9488)' }
+      ];
+  const tierByKey = Object.fromEntries(TIER_DEFS.map(t => [t.key, t]));
+
+  const p85 = totalN ? entries[Math.min(totalN - 1, Math.floor(totalN * 0.15))].val : 0;
+  const p60 = totalN ? entries[Math.min(totalN - 1, Math.floor(totalN * 0.40))].val : 0;
+  const p25 = totalN ? entries[Math.min(totalN - 1, Math.floor(totalN * 0.75))].val : 0;
+
+  const counts = { crit:0, warn:0, mod:0, safe:0 };
+  entries.forEach((e, idx) => {
+    e.rank = idx + 1;
+    let tk = 'safe';
+    if (mKey === 'vuln') {
+      if (e.val >= 65) tk = 'crit';
+      else if (e.val >= 45) tk = 'warn';
+      else if (e.val >= 30) tk = 'mod';
+      else tk = 'safe';
+    } else {
+      if (e.val >= p85 && e.val > 0) tk = 'crit';
+      else if (e.val >= p60 && e.val > 0) tk = 'warn';
+      else if (e.val >= p25 && e.val > 0) tk = 'mod';
+      else tk = 'safe';
     }
+    e.tierKey = tk;
+    e.tierInfo = tierByKey[tk];
+    counts[tk]++;
   });
-}
 
+  const titleEl = document.getElementById('top10-title');
+  const subEl = document.getElementById('top10-sub');
+  if (titleEl) {
+    titleEl.textContent = isSingleKec
+      ? `Semua Desa/Kel Kec. ${titleCase(STATE.kec)} (${totalN}) — ${m.label}`
+      : `Prioritas ${totalN} Kecamatan — ${m.label}`;
+  }
+  if (subEl) {
+    subEl.textContent = isSingleKec
+      ? 'Seluruh desa/kelurahan di kecamatan terpilih berdasarkan prioritas • Klik kartu untuk detail mikro'
+      : 'Seluruh 40 kecamatan diurutkan berdasarkan tingkat prioritas • Klik kartu untuk melihat semua desa/kelurahan';
+  }
+
+  const distEl = document.getElementById('rk-dist-bar');
+  if (distEl) {
+    const denom = totalN || 1;
+    distEl.innerHTML = TIER_DEFS.map(t => {
+      const pct = (counts[t.key] / denom * 100);
+      return `<div class="rk-dist-seg" style="width:${pct.toFixed(1)}%;background:${t.color}" onclick="setRankTier('${t.key}')" title="${t.label}: ${counts[t.key]} ${isSingleKec?'desa/kel':'kecamatan'} (${FPCT(pct)})"></div>`;
+    }).join('');
+  }
+
+  const pillsEl = document.getElementById('rk-tier-pills');
+  if (pillsEl) {
+    const allBtn = `<button type="button" class="rk-tpill ${STATE.rankTier==='ALL'?'active':''}" style="--tp-bg:#0f2942" onclick="setRankTier('ALL')">Semua <span class="tp-cnt">${totalN}</span></button>`;
+    const tierBtns = TIER_DEFS.map(t =>
+      `<button type="button" class="rk-tpill ${STATE.rankTier===t.key?'active':''}" style="--tp-bg:${t.color}" onclick="setRankTier('${t.key}')"><span class="tp-dot" style="background:${t.color}"></span>${t.short} <span class="tp-cnt">${counts[t.key]}</span></button>`
+    ).join('');
+    pillsEl.innerHTML = allBtn + tierBtns;
+  }
+
+  const q = STATE.rankQuery;
+  const filtered = entries.filter(e => {
+    if (STATE.rankTier !== 'ALL' && e.tierKey !== STATE.rankTier) return false;
+    if (q && !e.name.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const cntEl = document.getElementById('rk-count-lbl');
+  const unitName = isSingleKec ? 'desa/kel' : 'kecamatan';
+  if (cntEl) {
+    cntEl.textContent = filtered.length === totalN
+      ? `${totalN} ${unitName}`
+      : `${filtered.length} / ${totalN}`;
+  }
+
+  const listEl = document.getElementById('rk-list');
+  const unitLbl = getMetricUnit(mKey);
+  if (listEl) {
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="rk-empty">Tidak ada ${unitName} yang cocok dengan filter atau pencarian ini.</div>`;
+    } else {
+      listEl.innerHTML = filtered.map(e => {
+        const isAct = e.desaRaw
+          ? (STATE.kec === e.kecRaw && STATE.desa === e.desaRaw)
+          : (STATE.kec === e.kecRaw && STATE.desa === 'ALL');
+        const barW = Math.max(4, Math.min(100, (e.val / maxVal) * 100));
+        const topCls = e.rank === 1 ? 'top-1' : (e.rank === 2 ? 'top-2' : (e.rank === 3 ? 'top-3' : ''));
+        const typeTag = e.tipe === 1
+          ? '<span class="rk-type-tag kel">Kel</span>'
+          : (e.tipe === 0 ? '<span class="rk-type-tag desa">Desa</span>' : '');
+        const subMeta = e.desaRaw
+          ? `${FNUM(e.o[C.PEND])} jiwa &bull; ${FNUM(e.o[C.KK])} KK`
+          : `${e.o.desaSet ? e.o.desaSet.size : '-'} Desa/Kel &bull; ${FNUM(e.o[C.PEND])} jiwa &bull; ${FNUM(e.o[C.KK])} KK`;
+        const safeKec = e.kecRaw.replace(/'/g, "\\'");
+        const safeDesa = e.desaRaw.replace(/'/g, "\\'");
+        return `
+          <button type="button" class="rk-item tier-${e.tierKey} ${isAct?'active':''}" onclick="selectRankRegion('${safeKec}','${safeDesa}')" title="Klik untuk menyaring ke ${e.name}">
+            <div class="rk-rank ${topCls}">${e.rank}</div>
+            <div class="rk-mid">
+              <div class="rk-name-row">
+                <span class="rk-name">${e.name}</span>
+                ${typeTag}
+                <span class="rk-prio-pill ${e.tierInfo.pillCls}">${e.tierInfo.short}</span>
+              </div>
+              <div class="rk-meta">${subMeta}</div>
+              <div class="rk-bar-track"><div class="rk-bar-fill" style="width:${barW.toFixed(1)}%;--rgrad:${e.tierInfo.grad}"></div></div>
+            </div>
+            <div class="rk-right">
+              <div class="rk-val">${m.fmt(e.val)}</div>
+              <div class="rk-unit">${unitLbl}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+  }
+
+  const noteEl = document.getElementById('top10-bias-note');
+  if (noteEl) {
+    const isPctOrIdx = mKey === 'vuln' || mKey.startsWith('pct_');
+    const scopeTxt = isSingleKec ? 'desa/kelurahan pada kecamatan terpilih' : '40 kecamatan';
+    noteEl.innerHTML = isPctOrIdx
+      ? `&#x2139; <b>Panduan Prioritas:</b> Seluruh ${scopeTxt} dikelompokkan dengan kode warna (<b>Merah = Kritis/Prioritas 1</b>, <b>Kuning = Perhatian</b>, <b>Biru = Moderat</b>, <b>Hijau = Terkendali</b>). Klik chip prioritas di atas untuk menyaring cepat.`
+      : `&#x2139; <b>Panduan Prioritas:</b> Nilai <b>volume absolut (jiwa/KK)</b> pada seluruh ${scopeTxt} diurutkan dari yang terbesar (Top 15% = <b>Prioritas 1</b>). ${isSingleKec ? 'Klik kartu desa/kelurahan untuk melihat detail mikro.' : 'Klik kartu kecamatan untuk melihat semua desa/kelurahannya.'}`;
+  }
+}
 function renderDemoTab({ scopeAgg }) {
   const s = scopeAgg;
   const pend = s[C.PEND], kk = s[C.KK];
@@ -2734,3 +3790,12 @@ window.addEventListener('DOMContentLoaded', initApp);
 </script>
 </body>
 </html>
+Penyesuaian yang diterapkan pada index-v3.html:
+
+Posisi Semua Kecamatan: Papan prioritas di kanan peta kini hanya menampilkan 40 Kecamatan (tanpa sakelar Semua Desa/Kel dan tanpa memuat 435 desa/kelurahan sekaligus), sehingga tampilan lebih ringkas, fokus, dan cepat.
+
+Saat salah satu Kecamatan dipilih (melalui klik peta, dropdown Kecamatan, atau klik kartu kecamatan): Papan prioritas otomatis beralih menampilkan seluruh desa/kelurahan pada kecamatan tersebut lengkap dengan pembedaan warna tingkat prioritas, filter chip, kolom pencarian cepat, serta tombol ← Semua Kec. untuk kembali ke daftar 40 kecamatan.
+
+Reset pencarian otomatis: Saat berpindah kecamatan, kolom pencarian dan filter prioritas pada papan otomatis dibersihkan agar seluruh desa/kelurahan di kecamatan terpilih langsung terlihat.
+
+Silakan dicek kembali di browser—beri tahu jika masih ada detail yang ingin disempurnakan.
