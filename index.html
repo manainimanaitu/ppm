@@ -170,12 +170,30 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
   margin-bottom:15px;
 }
 .kpi-card{
-  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);
   padding:13px 14px 12px;box-shadow:var(--shadow);position:relative;overflow:hidden;
-  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
   display:flex;flex-direction:column;justify-content:space-between;
+  cursor:pointer;user-select:none;
 }
-.kpi-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,23,42,.09);border-color:#cbd5e1}
+.kpi-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 26px rgba(15,23,42,.10);
+  border-color:var(--accent,#94a3b8);
+}
+.kpi-card:active{transform:translateY(-1px)}
+.kpi-card:focus-visible{outline:2.5px solid var(--accent,var(--blue));outline-offset:2px}
+.kpi-card.is-active{
+  border-color:var(--accent,var(--navy));
+  background:linear-gradient(180deg,#ffffff 0%,var(--ico-bg,#f8fafc) 100%);
+  box-shadow:0 0 0 2px rgba(15,41,66,.08), 0 10px 24px rgba(15,23,42,.10);
+}
+@keyframes mmPulse{
+  0%{box-shadow:0 0 0 0 rgba(13,148,136,.55)}
+  60%{box-shadow:0 0 0 8px rgba(13,148,136,0)}
+  100%{box-shadow:0 3px 8px rgba(15,41,66,.2)}
+}
+.mm-btn.kpi-jump{animation:mmPulse .75s ease-out}
 .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3.5px;background:var(--accent-grad,var(--navy))}
 .kpi-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
 .kpi-head-left{display:flex;align-items:center;gap:7px;min-width:0}
@@ -990,8 +1008,8 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
       <span class="tab-lbl">
         <span class="tab-ico">🗺</span>
         <span class="tab-txt">
-          <span class="tab-title">Dashboard</span>
-          <span class="tab-sub">Data Interaktif 40 Kecamatan</span>
+          <span class="tab-title">Peta Interaktif &amp; Ikhtisar</span>
+          <span class="tab-sub">Sebaran 40 Kec. &amp; Peringkat Wilayah</span>
         </span>
       </span>
       <span class="tab-arrow">▸</span>
@@ -1001,7 +1019,7 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
         <span class="tab-ico">👥</span>
         <span class="tab-txt">
           <span class="tab-title">Demografi &amp; Pendidikan</span>
-          <span class="tab-sub">Rentan Usia, Gender, Ijazah &amp; ATS</span>
+          <span class="tab-sub">Kohort Usia, Gender, Ijazah &amp; ATS</span>
         </span>
       </span>
       <span class="tab-arrow">▸</span>
@@ -1032,7 +1050,7 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
   <div id="tab-overview" class="tab-pane active">
     <div class="grid-map">
       <!-- KIRI ATAS: PETA SEBARAN + PILIHAN INDIKATOR BERBENTUK TOMBOL (BUTTON) -->
-      <div class="card">
+      <div class="card" id="map-card">
         <div class="map-controls" style="margin-bottom:4px">
           <div>
             <div class="card-title"><span class="title-dot" style="--dot:#0d9488"></span>Peta Sebaran 40 Kecamatan Kabupaten Bogor</div>
@@ -1046,7 +1064,7 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
           <button type="button" class="mm-btn" data-val="pct_rtlh" onclick="setMapMetric('pct_rtlh')"><span class="mm-dot" style="background:#ea580c"></span>% Keluarga RTLH</button>
           <button type="button" class="mm-btn" data-val="ats" onclick="setMapMetric('ats')"><span class="mm-dot" style="background:#9333ea"></span>Anak Tdk Sekolah (ATS)</button>
           <button type="button" class="mm-btn" data-val="pct_nonpbi" onclick="setMapMetric('pct_nonpbi')"><span class="mm-dot" style="background:#16a34a"></span>% Belum PBI</button>
-          <button type="button" class="mm-btn" data-val="gizi" onclick="setMapMetric('gizi')"><span class="mm-dot" style="background:#e11d48"></span>Masalah Gizi</button>
+          <button type="button" class="mm-btn" data-val="gizi" onclick="setMapMetric('gizi')"><span class="mm-dot" style="background:#e11d48"></span>Masalah Gizi &amp; Kronis</button>
           <button type="button" class="mm-btn" data-val="prod_unemp" onclick="setMapMetric('prod_unemp')"><span class="mm-dot" style="background:#0284c7"></span>Prod. Tdk Bekerja (19–64)</button>
           <button type="button" class="mm-btn active" data-val="vuln" onclick="setMapMetric('vuln')"><span class="mm-dot" style="background:#dc2626"></span>Indeks Kerentanan</button>
         </div>
@@ -1055,6 +1073,12 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
           <button type="button" class="mm-sub-btn active" data-popmode="penduduk" onclick="setPopSubMode('penduduk')">Jumlah Penduduk (Jiwa)</button>
           <button type="button" class="mm-sub-btn" data-popmode="kk" onclick="setPopSubMode('kk')">Jumlah Keluarga (KK)</button>
           <span class="mm-sub-note">*Tooltip peta &amp; grafik Desil menampilkan keduanya sekaligus</span>
+        </div>
+        <div class="mm-sub-bar" id="gizi-sub-bar" role="group" aria-label="Pilih Tampilan Peta Masalah Gizi atau Penyakit Kronis">
+          <span class="mm-sub-lbl">🏥 Fokus Peta &amp; Peringkat:</span>
+          <button type="button" class="mm-sub-btn active" data-gizimode="gizi" onclick="setGiziSubMode('gizi')">Masalah Gizi (Stunting/Wasting)</button>
+          <button type="button" class="mm-sub-btn" data-gizimode="kronis" onclick="setGiziSubMode('kronis')">Penyakit Kronis</button>
+          <span class="mm-sub-note">*Tooltip peta menampilkan Masalah Gizi &amp; Penyakit Kronis sekaligus</span>
         </div>
         <div class="mm-sub-bar" id="prod-sub-bar" role="group" aria-label="Kelompok Usia Produktif Tidak Bekerja">
           <span class="mm-sub-lbl">👤 Rentang Usia:</span>
@@ -1151,7 +1175,7 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
     
       <div class="dim-item">
         <div class="dim-lbl"><span>RTLH Fisik</span><b>49,3%</b></div>
-        <div class="dim-track"><div class="dim-fill" style="width:100.0%;background:#ea580c"></div></div>
+        <div class="dim-track"><div class="dim-fill" style="width:49.3%;background:#ea580c"></div></div>
       </div>
     
       <div class="dim-item">
@@ -1290,7 +1314,7 @@ select.f-select:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title"><span class="title-dot" style="--dot:#0284c7"></span>Struktur Rentan Usia Lengkap (8 Kelompok Usia)</div>
+            <div class="card-title"><span class="title-dot" style="--dot:#0284c7"></span>Struktur Kohort Usia Lengkap (8 Kelompok Usia)</div>
             <div class="card-sub">Balita/PAUD (0–6), Usia Sekolah (7–18), Pemuda (19–35), Dewasa (36–59), hingga Lansia (≥60)</div>
           </div>
           <span class="chart-pill" id="age-pill">2.869.016 Jiwa</span>
@@ -1896,6 +1920,7 @@ const STATE = {
   zoom: 1,
   activeTab: 'tab-overview',
   popSubMode: 'penduduk',
+  giziSubMode: 'gizi',
   prodAgeGroup: '19_64',
   rankTier: 'ALL',
   rankQuery: ''
@@ -2097,7 +2122,20 @@ const MAP_METRICS = {
   pct_rtlh:   { label:'% Keluarga RTLH (Fisik)',         get: o => o.rates.pct_rtlh, fmt: FPCT, pal:['#fff7ed','#fed7aa','#fb923c','#ea580c','#9a3412'] },
   ats:        { label:'Anak Tidak Sekolah (ATS)',        get: o => o[C.ATS], fmt: FNUM, pal:['#faf5ff','#e9d5ff','#c084fc','#9333ea','#581c87'] },
   pct_nonpbi: { label:'% Individu Belum PBI Kesehatan',  get: o => o.rates.pct_nonpbi, fmt: FPCT, pal:['#f0fdf4','#bbf7d0','#fbbf24','#f97316','#dc2626'] },
-  gizi:       { label:'Masalah Gizi (Stunting/Wasting)', get: o => o[C.GIZI], fmt: FNUM, pal:['#fff1f2','#fecdd3','#fb7185','#e11d48','#881337'] },
+  gizi:       {
+    get label() {
+      return STATE.giziSubMode === 'kronis'
+        ? 'Penyakit Kronis'
+        : 'Masalah Gizi (Stunting/Wasting)';
+    },
+    get: o => STATE.giziSubMode === 'kronis' ? o[C.KRONIS] : o[C.GIZI],
+    fmt: FNUM,
+    get pal() {
+      return STATE.giziSubMode === 'kronis'
+        ? ['#fffbeb','#fde68a','#f59e0b','#d97706','#92400e']
+        : ['#fff1f2','#fecdd3','#fb7185','#e11d48','#881337'];
+    }
+  },
   prod_unemp: {
     get label() {
       if (STATE.prodAgeGroup === '19_35') return 'Usia Produktif Tdk Bekerja (19–35 Thn, Non-Sekolah)';
@@ -2259,6 +2297,7 @@ function resetAll() {
   STATE.kec = 'ALL';
   STATE.desa = 'ALL';
   STATE.popSubMode = 'penduduk';
+  STATE.giziSubMode = 'gizi';
   STATE.prodAgeGroup = '19_64';
   STATE.rankTier = 'ALL';
   STATE.rankQuery = '';
@@ -2266,6 +2305,9 @@ function resetAll() {
   if (rkSearch) rkSearch.value = '';
   document.querySelectorAll('#pop-sub-bar .mm-sub-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.popmode === 'penduduk');
+  });
+  document.querySelectorAll('#gizi-sub-bar .mm-sub-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.gizimode === 'gizi');
   });
   document.querySelectorAll('#prod-sub-bar .mm-sub-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.age === '19_64');
@@ -2287,6 +2329,7 @@ function switchTab(tabId, btn) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById(tabId).classList.add('active');
   btn.classList.add('active');
+  syncActiveKpiCard();
   setTimeout(() => { Object.values(CHARTS).forEach(ch => ch && ch.resize()); }, 40);
 }
 
@@ -2548,6 +2591,7 @@ const KPI_ICONS = {
   heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
   book:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
   med:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>',
+  work:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
   rtlh:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
 };
 
@@ -2558,14 +2602,19 @@ function renderKPIs({ scopeAgg, countyAll }) {
   const hhSize = kk > 0 ? (pend / kk).toFixed(2).replace('.',',') : '0';
   const usiaSklh = s[C.U7_12] + s[C.U13_15] + s[C.U16_18];
   const atsPct = PCT(s[C.ATS], usiaSklh);
-  const nonPbiPct = PCT(s[C.IND_NONPBI], pend);
+  const totProd = s[C.PROD_TDK] + s[C.PROD_KRJ];
+  const prodUnempPct = PCT(s[C.PROD_TDK], totProd);
+  const prod1964 = calcProdUnemp(s, '19_64');
   const rtlhPct = PCT(s[C.RTLH], kk);
+  const layak = Math.max(0, kk - s[C.RTLH]);
+  const layakPct = PCT(layak, kk);
   const milikPct = PCT(s[C.RMH_MLK], kk);
-  const rentan = s[C.LANSIA] + s[C.DISAB];
-  const rentanPct = PCT(rentan, pend);
+  const giziKronis = s[C.KRONIS] + s[C.GIZI];
+  const giziKronisPct = PCT(giziKronis, pend);
 
   const cards = [
     {
+      kpiKey:'pop', goLabel:'Peta Jumlah Penduduk',
       title:'Total Penduduk', val:FNUM(pend),
       accent:'#1d4ed8', grad:'linear-gradient(90deg,#0f2942,#2563eb)', icoBg:'#eff6ff', ico:KPI_ICONS.users,
       tag: STATE.kec==='ALL' ? `${s.desaSet.size} Wilayah` : `${FPCT(shareKab)} Kab`,
@@ -2573,6 +2622,7 @@ function renderKPIs({ scopeAgg, countyAll }) {
       subL:`Rata-rata <b>${hhSize}</b> jiwa/KK`, subR:`Desil 1: <b>${FPCT(s.rates.pct_d1)}</b>`
     },
     {
+      kpiKey:'kk', goLabel:'Peta Jumlah Keluarga (KK)',
       title:'Total Keluarga (KK)', val:FNUM(kk),
       accent:'#0d9488', grad:'linear-gradient(90deg,#0f766e,#14b8a6)', icoBg:'#f0fdfa', ico:KPI_ICONS.home,
       tag:`${FNUM(s[C.USAHA])} Usaha`,
@@ -2580,13 +2630,15 @@ function renderKPIs({ scopeAgg, countyAll }) {
       subL:`Milik sendiri: <b>${FPCT(milikPct)}</b>`, subR:`Sewa: <b>${FPCT(PCT(s[C.RMH_SEWA], kk))}</b>`
     },
     {
-      title:'Lansia & Disabilitas', val:FNUM(rentan),
-      accent:'#7c3aed', grad:'linear-gradient(90deg,#6d28d9,#a855f7)', icoBg:'#f5f3ff', ico:KPI_ICONS.heart,
-      tag:FPCT(rentanPct),
-      meter: Math.min(100, rentanPct * 4),
-      subL:`Lansia: <b>${FNUM(s[C.LANSIA])}</b>`, subR:`Disabilitas: <b>${FNUM(s[C.DISAB])}</b>`
+      kpiKey:'gizi_kronis', goLabel:'Peta Masalah Gizi & Penyakit Kronis',
+      title:'Masalah Gizi & Kronis', val:FNUM(giziKronis),
+      accent:'#e11d48', grad:'linear-gradient(90deg,#be123c,#f43f5e)', icoBg:'#fff1f2', ico:KPI_ICONS.med,
+      tag:`${FPCT(giziKronisPct)} pend.`,
+      meter: Math.min(100, giziKronisPct * 8),
+      subL:`Gizi: <b>${FNUM(s[C.GIZI])}</b>`, subR:`Kronis: <b>${FNUM(s[C.KRONIS])}</b>`
     },
     {
+      kpiKey:'ats', goLabel:'Peta Anak Tidak Sekolah (ATS)',
       title:'Anak Tidak Sekolah', val:FNUM(s[C.ATS]),
       accent:'#d97706', grad:'linear-gradient(90deg,#b45309,#f59e0b)', icoBg:'#fffbeb', ico:KPI_ICONS.book,
       tag:`${FPCT(atsPct)} usia 7–18`,
@@ -2594,23 +2646,25 @@ function renderKPIs({ scopeAgg, countyAll }) {
       subL:`Siswa dasar: <b>${FNUM(s[C.SISWA_DSR])}</b>`, subR:`Belum Sekolah: <b>${FNUM(s[C.BLM_SKLH])}</b>`
     },
     {
-      title:'Individu Non-PBI', val:FNUM(s[C.IND_NONPBI]),
-      accent:'#dc2626', grad:'linear-gradient(90deg,#b91c1c,#ef4444)', icoBg:'#fef2f2', ico:KPI_ICONS.med,
-      tag:`${FPCT(nonPbiPct)} penduduk`,
-      meter: Math.min(100, nonPbiPct),
-      subL:`PBI Nasional: <b>${FNUM(s[C.IND_PBINAS])}</b>`, subR:`PBI Pemda: <b>${FNUM(s[C.IND_PBIPEM])}</b>`
+      kpiKey:'prod_unemp', goLabel:'Peta Produktif Tidak Bekerja (19–64)',
+      title:'Produktif Tdk Bekerja', val:FNUM(s[C.PROD_TDK]),
+      accent:'#0284c7', grad:'linear-gradient(90deg,#0369a1,#0ea5e9)', icoBg:'#f0f9ff', ico:KPI_ICONS.work,
+      tag:`${FPCT(prodUnempPct)} prod.`,
+      meter: Math.min(100, prodUnempPct),
+      subL:`Bekerja: <b>${FNUM(s[C.PROD_KRJ])}</b>`, subR:`Usia 19–64: <b>${FNUM(prod1964)}</b>`
     },
     {
+      kpiKey:'pct_rtlh', goLabel:'Peta % Keluarga RTLH',
       title:'Keluarga RTLH', val:FNUM(s[C.RTLH]),
       accent:'#ea580c', grad:'linear-gradient(90deg,#c2410c,#f97316)', icoBg:'#fff7ed', ico:KPI_ICONS.rtlh,
       tag:`${FPCT(rtlhPct)} dari KK`,
-      meter: Math.min(100, rtlhPct * 4),
-      subL:`Penyakit Kronis: <b>${FNUM(s[C.KRONIS])}</b>`, subR:`Masalah Gizi: <b>${FNUM(s[C.GIZI])}</b>`
+      meter: Math.min(100, rtlhPct),
+      subL:`Layak Huni: <b>${FNUM(layak)}</b>`, subR:`Rasio Layak: <b>${FPCT(layakPct)}</b>`
     }
   ];
 
   document.getElementById('kpi-strip').innerHTML = cards.map(c => `
-    <div class="kpi-card" style="--accent:${c.accent};--accent-grad:${c.grad};--ico-bg:${c.icoBg}">
+    <div class="kpi-card" data-kpi="${c.kpiKey}" role="button" tabindex="0" title="${c.goLabel}" onclick="onKpiClick('${c.kpiKey}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();onKpiClick('${c.kpiKey}');}" style="--accent:${c.accent};--accent-grad:${c.grad};--ico-bg:${c.icoBg}">
       <div>
         <div class="kpi-top">
           <div class="kpi-head-left">
@@ -2627,13 +2681,79 @@ function renderKPIs({ scopeAgg, countyAll }) {
       </div>
     </div>
   `).join('');
+  syncActiveKpiCard();
+}
+
+function syncActiveKpiCard() {
+  let activeKey = null;
+  if (STATE.activeTab === 'tab-overview') {
+    const mKey = (document.getElementById('map-metric') && document.getElementById('map-metric').value) || 'vuln';
+    if (mKey === 'penduduk_kk') activeKey = STATE.popSubMode === 'kk' ? 'kk' : 'pop';
+    else if (mKey === 'gizi') activeKey = 'gizi_kronis';
+    else if (mKey === 'ats') activeKey = 'ats';
+    else if (mKey === 'prod_unemp') activeKey = 'prod_unemp';
+    else if (mKey === 'pct_rtlh') activeKey = 'pct_rtlh';
+  }
+  document.querySelectorAll('#kpi-strip .kpi-card').forEach(el => {
+    el.classList.toggle('is-active', el.dataset.kpi === activeKey);
+  });
+}
+
+function scrollSmoothToEl(el) {
+  if (!el) return;
+  const topbar = document.querySelector('.topbar');
+  const offset = (topbar ? topbar.offsetHeight : 72) + 12;
+  const y = el.getBoundingClientRect().top + window.pageYOffset - offset;
+  window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+}
+
+function pulseMetricBtn(val) {
+  const btn = document.querySelector(`#map-metric-pills .mm-btn[data-val="${val}"]`);
+  if (!btn) return;
+  btn.classList.remove('kpi-jump');
+  void btn.offsetWidth;
+  btn.classList.add('kpi-jump');
+}
+
+function onKpiClick(key) {
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  if (STATE.activeTab !== 'tab-overview' && tabBtns[0]) {
+    switchTab('tab-overview', tabBtns[0]);
+  }
+  let targetMetric = 'vuln';
+  if (key === 'pop') {
+    STATE.popSubMode = 'penduduk';
+    document.querySelectorAll('#pop-sub-bar .mm-sub-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.popmode === 'penduduk');
+    });
+    targetMetric = 'penduduk_kk';
+  } else if (key === 'kk') {
+    STATE.popSubMode = 'kk';
+    document.querySelectorAll('#pop-sub-bar .mm-sub-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.popmode === 'kk');
+    });
+    targetMetric = 'penduduk_kk';
+  } else if (key === 'gizi_kronis') {
+    targetMetric = 'gizi';
+  } else if (key === 'ats') {
+    targetMetric = 'ats';
+  } else if (key === 'prod_unemp') {
+    targetMetric = 'prod_unemp';
+  } else if (key === 'pct_rtlh') {
+    targetMetric = 'pct_rtlh';
+  }
+  setMapMetric(targetMetric);
+  pulseMetricBtn(targetMetric);
+  setTimeout(() => scrollSmoothToEl(document.getElementById('map-card')), 60);
 }
 
 function updateOverviewPanels(val) {
   const mKey = val || document.getElementById('map-metric').value || 'vuln';
   const popBar = document.getElementById('pop-sub-bar');
+  const giziBar = document.getElementById('gizi-sub-bar');
   const prodBar = document.getElementById('prod-sub-bar');
   if (popBar) popBar.classList.toggle('show', mKey === 'penduduk_kk');
+  if (giziBar) giziBar.classList.toggle('show', mKey === 'gizi');
   if (prodBar) prodBar.classList.toggle('show', mKey === 'prod_unemp');
 
   const pVuln = document.getElementById('ov-panel-vuln');
@@ -2663,6 +2783,7 @@ function setMapMetric(val) {
   updateOverviewPanels(val);
   renderMapOnly();
   if (LAST_DATA) renderOverviewQuad(LAST_DATA);
+  syncActiveKpiCard();
 }
 
 function setPopSubMode(mode) {
@@ -2671,6 +2792,17 @@ function setPopSubMode(mode) {
     b.classList.toggle('active', b.dataset.popmode === mode);
   });
   renderMapOnly();
+  syncActiveKpiCard();
+}
+
+function setGiziSubMode(mode) {
+  STATE.giziSubMode = mode;
+  document.querySelectorAll('#gizi-sub-bar .mm-sub-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.gizimode === mode);
+  });
+  renderMapOnly();
+  if (LAST_DATA) renderOverviewQuad(LAST_DATA);
+  syncActiveKpiCard();
 }
 
 function setProdAgeGroup(grp) {
@@ -2728,7 +2860,9 @@ function showMapTip(ev, k) {
   } else {
     const extraRow = mKey === 'prod_unemp'
       ? `<div class="tt-row"><span>Rincian 19–35 | 36–64 Thn:</span><b>${FNUM(calcProdUnemp(o,'19_35'))} | ${FNUM(calcProdUnemp(o,'36_64'))}</b></div>`
-      : '';
+      : (mKey === 'gizi'
+        ? `<div class="tt-row"><span>Rincian Gizi | Kronis:</span><b>${FNUM(o[C.GIZI])} | ${FNUM(o[C.KRONIS])}</b></div>`
+        : '');
     tip.innerHTML = `
       <div class="tt-title"><span>Kec. ${titleCase(k)}</span><span class="badge-tier ${o.tier.cls}">${o.vuln}</span></div>
       <div class="tt-row"><span>${m.label}:</span><b>${m.fmt(m.get(o))}</b></div>
@@ -2773,7 +2907,7 @@ function renderAIInsights({ scopeAgg, countyAll, kecMap, desaMap }) {
   // 6 visual dimension bars
   const dims = [
     { lbl:'Desil 1',       val:r.pct_d1,     max:35, col:'#dc2626' },
-    { lbl:'RTLH Fisik',    val:r.pct_rtlh,   max:25, col:'#ea580c' },
+    { lbl:'RTLH Fisik',    val:r.pct_rtlh,   max:100, col:'#ea580c' },
     { lbl:'ATS (7–18)',    val:r.pct_ats,    max:12, col:'#d97706' },
     { lbl:'Non-PBI',       val:r.pct_nonpbi, max:50, col:'#7c3aed' },
     { lbl:'Prod. Tdk Krj', val:r.pct_unemp,  max:70, col:'#2563eb' },
@@ -3111,19 +3245,39 @@ function renderOverviewQuad({ kecMap, desaMap }) {
       fmtStat: sumM => `${FNUM(sumM)} jiwa Non-PBI`
     },
     gizi: {
-      title: 'Masalah Gizi (Stunting/Wasting)',
-      sub: 'Sumbu X: Populasi Usia 0–6 Thn | Sumbu Y: % Kasus Masalah Gizi',
-      pill: 'Rasio Gizi × Usia 0–6',
-      xLabel: 'Populasi Usia 0–6 Thn (Anak)',
-      yLabel: '% Kasus Masalah Gizi',
+      get title() {
+        return STATE.giziSubMode === 'kronis'
+          ? 'Penyakit Kronis'
+          : 'Masalah Gizi (Stunting/Wasting)';
+      },
+      get sub() {
+        return STATE.giziSubMode === 'kronis'
+          ? 'Sumbu X: Volume Penduduk | Sumbu Y: % Penyakit Kronis'
+          : 'Sumbu X: Populasi Usia 0–6 Thn | Sumbu Y: % Kasus Masalah Gizi';
+      },
+      get pill() {
+        return STATE.giziSubMode === 'kronis'
+          ? 'Rasio Kronis × Populasi'
+          : 'Rasio Gizi × Usia 0–6';
+      },
+      get xLabel() {
+        return STATE.giziSubMode === 'kronis'
+          ? 'Volume Penduduk (Jiwa)'
+          : 'Populasi Usia 0–6 Thn (Anak)';
+      },
+      get yLabel() {
+        return STATE.giziSubMode === 'kronis'
+          ? '% Penyakit Kronis'
+          : '% Kasus Masalah Gizi';
+      },
       yMax: undefined,
       yIsPct: true,
-      getX: o => o[C.U0_6] || 0,
-      getY: o => PCT(o[C.GIZI], o[C.U0_6]),
-      getMetric: o => o[C.GIZI] || 0,
-      fmtChip: o => FNUM(o[C.GIZI]),
+      getX: o => STATE.giziSubMode === 'kronis' ? (o[C.PEND] || 0) : (o[C.U0_6] || 0),
+      getY: o => STATE.giziSubMode === 'kronis' ? PCT(o[C.KRONIS], o[C.PEND]) : PCT(o[C.GIZI], o[C.U0_6]),
+      getMetric: o => STATE.giziSubMode === 'kronis' ? (o[C.KRONIS] || 0) : (o[C.GIZI] || 0),
+      fmtChip: o => FNUM(STATE.giziSubMode === 'kronis' ? o[C.KRONIS] : o[C.GIZI]),
       fmtY: v => FPCT(v),
-      fmtStat: sumM => `${FNUM(sumM)} kasus gizi`
+      fmtStat: sumM => STATE.giziSubMode === 'kronis' ? `${FNUM(sumM)} kasus kronis` : `${FNUM(sumM)} kasus gizi`
     },
     prod_unemp: {
       get title() {
@@ -3336,7 +3490,7 @@ function getMetricUnit(mKey) {
   if (mKey === 'pct_rtlh') return '% RTLH';
   if (mKey === 'ats') return 'Anak ATS';
   if (mKey === 'pct_nonpbi') return '% Non-PBI';
-  if (mKey === 'gizi') return 'Kasus Gizi';
+  if (mKey === 'gizi') return STATE.giziSubMode === 'kronis' ? 'Kasus Kronis' : 'Kasus Gizi';
   if (mKey === 'prod_unemp') return 'Jiwa';
   return '';
 }
