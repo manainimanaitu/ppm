@@ -3351,8 +3351,8 @@ function renderPaketPanels({ scopeAgg }) {
   const badgeTxt = p.isReal ? '✅ Data Riil Kompilator v4' : '⚠ Estimasi Sementara';
   const badgeCls = 'pkt-badge ' + (p.isReal ? 'real' : 'est');
   const noteHtml = p.isReal
-    ? '&#x2705; <b>Data Riil Terverifikasi (Kompilator v4):</b> Angka dihitung langsung dari data individu DTSEN yang <b>tidak sedang sekolah</b> (usia maksimal 35 tahun) sesuai ijazah terakhir dan batas minimal usia Paket A, B, dan C.'
-    : '&#x2139; <b>Mode Estimasi Sementara (Data 46 Kolom):</b> Angka diperkirakan dari proporsi ijazah &amp; kohort usia 7–35 tahun. Jalankan <b>Kompilator v4</b> lalu unggah Excel 52 kolom di <b>Mode Admin → Upload XLSX</b> untuk menampilkan angka riil eksak.';
+    ? '&#x2705; <b>Data Riil Terverifikasi:</b> Angka dihitung langsung dari data individu DTSEN yang <b>tidak sedang sekolah</b> (usia maksimal 35 tahun) sesuai ijazah terakhir dan batas minimal usia Paket A, B, dan C.'
+    : '&#x2139; <b>Estimasi Sementara';
 
   const b1 = document.getElementById('ov-paket-mode-badge');
   if (b1) { b1.textContent = badgeTxt; b1.className = badgeCls; }
