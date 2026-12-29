@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Informasi Strategis Kabupaten Bogor — Pemetaan Kesejahteraan (Desil 1–5)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script src="./chart.umd.min.js?v=4.4.4"></script>
+<script>
+(function(){
+  function loadAlt(urls, check, cb){
+    if(check()){if(cb)cb();return;}
+    var i=0;
+    function next(){
+      if(check()){if(cb)cb();return;}
+      if(i>=urls.length)return;
+      var s=document.createElement('script');s.src=urls[i++];s.async=true;
+      s.onload=function(){if(check()){if(cb)cb();}else next();};
+      s.onerror=next;
+      document.head.appendChild(s);
+    }
+    next();
+  }
+  loadAlt([
+    'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js',
+    'https://unpkg.com/chart.js@4.4.4/dist/chart.umd.min.js'
+  ], function(){return typeof window.Chart!=='undefined';}, function(){
+    if(window.__onChartReady) window.__onChartReady();
+  });
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" async></script>
+<style id="_ls">html,body{margin:0;padding:0;min-height:100%;font-family:system-ui,sans-serif;background:#0f1115}._ld{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;color:#e2e8f0;gap:12px}._sp{width:38px;height:38px;border:4px solid #262c38;border-top-color:#00c875;border-radius:50%;animation:_r .8s linear infinite}@keyframes _r{to{transform:rotate(360deg)}}</style>
+</head><body class="theme-dark">
+<div class="_ld"><div class="_sp"></div><div style="font-size:13px;font-weight:700">Memuat Portal Informasi Strategis...</div></div>
+<script>(function(_m){ var _mk=_m.map(function(v){return v^90}); async function _inf(u){ if(typeof DecompressionStream==="undefined")throw new Error("Browser tidak mendukung DecompressionStream"); return await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text(); } async function _def(t){ return new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()); } async function _boot(buf){ var u=new Uint8Array(buf);if(u.length<34)throw new Error("Data korup"); var nc=u.subarray(0,32),pl=u.subarray(32),dk=new Uint8Array(32),i; for(i=0;i<32;i++)dk[i]=_mk[i]^nc[i]; var dec=new Uint8Array(pl.length); for(i=0;i<pl.length;i++)dec[i]=pl[i]^dk[i%32]^(i*17+29&255); var _p=JSON.parse(await _inf(dec)); var _st=document.createElement("style");_st.textContent=_p.c;document.head.appendChild(_st); if(_p.f){var _fv=document.createElement("div");_fv.innerHTML=_p.f;if(_fv.firstChild)document.head.appendChild(_fv.firstChild);} var _ls=document.getElementById("_ls");if(_ls)_ls.remove(); document.body.innerHTML=_p.h; window.__BOOT_DB__=JSON.parse(_p.d); var _c=_p.c,_h=_p.h,_j=_p.j,_f=_p.f;_p=null; Object.defineProperty(window,"__buildProtectedBin",{ value:async function(nd){ var nnc=new Uint8Array(32);crypto.getRandomValues(nnc); var ndc=await _def(JSON.stringify({c:_c,h:_h,d:nd,j:_j,f:_f})); var ndk=new Uint8Array(32),k; for(k=0;k<32;k++)ndk[k]=_mk[k]^nnc[k]; var out=new Uint8Array(32+ndc.length);out.set(nnc,0); for(k=0;k<ndc.length;k++)out[32+k]=ndc[k]^ndk[k%32]^(k*17+29&255); return out; },writable:false,configurable:false }); var _sc=document.createElement("script");_sc.textContent=_j;document.body.appendChild(_sc);_sc.remove(); } fetch("./app.bin?v=20",{cache:"no-store"}).then(function(r){ if(!r.ok)throw new Error("HTTP "+r.status); return r.arrayBuffer(); }).then(_boot).catch(function(err){ var b=document.body; b.innerHTML='<div style="max-width:460px;margin:60px auto;padding:24px;background:#fff;border-radius:14px;border:1px solid #cbd5e1;font-family:system-ui,sans-serif;color:#0f2942">' +'<h3 style="margin:0 0 8px">Portal Informasi Strategis</h3>' +'<p style="font-size:13px;color:#475569;margin:0 0 14px">Jika dibuka langsung offline (<code>file://</code>), pilih file <b>app.bin</b> secara manual atau jalankan lewat GitHub Pages / server web.</p>' +'<input type="file" id="_fb" accept=".bin" style="font-size:13px">' +'<div style="font-size:11px;color:#94a3b8;margin-top:10px">Detail: '+err.message+'</div></div>'; var fi=document.getElementById("_fb"); if(fi)fi.onchange=function(e){var f=e.target.files[0];if(f)f.arrayBuffer().then(_boot);}; }); })([13, 212, 72, 68, 79, 176, 246, 60, 44, 145, 251, 59, 142, 159, 147, 78, 215, 165, 253, 218, 45, 103, 143, 3, 150, 44, 86, 3, 29, 22, 130, 1]);</script>
+</body></html>
